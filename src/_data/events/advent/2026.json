@@ -20,7 +20,8 @@
       "date": "1",
       "author": "kosuke-uematsu",
       "githubUser": "kosuke-uematsu",
-      "title": "【仮題】【zsh + fzf】うろ覚えの「あのコマンド」「あのディレクトリ」をあいまい検索で引き当てる"
+      "title": "【zsh+fzf】うろ覚えの「あのコマンド」「あのディレクトリ」をあいまい検索で引き当てる",
+      "url": "/blogs/2026/12/01/fzf-zsh-fuzzy-search/"
     },
     {
       "date": "2",

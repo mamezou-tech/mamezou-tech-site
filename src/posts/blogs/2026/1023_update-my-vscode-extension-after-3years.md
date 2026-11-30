@@ -78,6 +78,10 @@ enhancement issue を登録してくれた人が「せっかくだから VSX Reg
 [FR: please co-publish on Open VSX Registry · Issue #34 · kondoumh/changelog-support](https://github.com/kondoumh/changelog-support/issues/34)
 
 これは次のリリース時にでも対応したいと思います。
+
+(2026.11.30 追記)
+対応しました。意外とハマったので記事を書きました。
+@[og](/blogs/2026/11/30/publish-vscode-extensions-to-openvsx-registry/)
 :::
 
 ## Marketplace への公開手順のアップデート

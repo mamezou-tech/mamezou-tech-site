@@ -2,7 +2,7 @@
 title: VS Code 拡張を Cursor 等の IDE 向けに Open VSX Registry にも公開する GitHub Actions ワークフローとハマりポイント
 author: masahiro-kondo
 date: 2026-11-30
-tags: [vscode, CI/CD]
+tags: [vscode, GitHub Actions, CI/CD]
 image: true
 ---
 

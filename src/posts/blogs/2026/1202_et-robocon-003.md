@@ -2,10 +2,14 @@
 title: ETロボコン2026東海地区大会の振り返り ― AIで実装は速くなっても、統合は速くならなかった
 author: ken-murai
 date: 2026-12-02
+adventCalendarUrl: https://developer.mamezou-tech.com/events/advent-calendar/2026/
 tags:
   - ETロボコン
   - AI
+  - advent2026
 ---
+
+これは[豆蔵デベロッパーサイトアドベントカレンダー2026](/events/advent-calendar/2026/) 第2日目の記事です。
 
 ## はじめに
 

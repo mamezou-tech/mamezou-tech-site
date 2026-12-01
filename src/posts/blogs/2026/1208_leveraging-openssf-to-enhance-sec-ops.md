@@ -2,7 +2,7 @@
 title: OpenSSF Scorecardを活用したセキュリティ運用の改善：スコアの見方と実践例
 author: masato-ubata
 date: 2026-12-08
-tags: [advent2026, Security, openssf, GitHub]
+tags: [advent2026, Security, openssf, GitHub, OSS]
 image: true
 adventCalendarUrl: https://developer.mamezou-tech.com/events/advent-calendar/2026/
 ---

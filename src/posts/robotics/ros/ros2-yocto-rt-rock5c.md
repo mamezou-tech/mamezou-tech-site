@@ -4,7 +4,7 @@ author: maruyama-tomotaka
 date: 2026-12-18
 image: true
 adventCalendarUrl: https://developer.mamezou-tech.com/events/advent-calendar/2026/
-tags: [Yocto, ROS2, リアルタイム, ubuntu, 環境構築, advent2026]
+tags: [ROS2, Yocto, リアルタイム, ubuntu, 環境構築, advent2026]
 ---
 
 <style>

@@ -7,15 +7,6 @@ adventCalendarUrl: https://developer.mamezou-tech.com/events/advent-calendar/202
 tags: [ROS2, Yocto, リアルタイム, ubuntu, 環境構築, advent2026]
 ---
 
-<style>
-.post__content h5 {
-  font-size: 1.15rem;
-  font-weight: 600;
-  margin-top: 1.5rem;
-  margin-bottom: 0.5rem;
-}
-</style>
-
 本記事は[豆蔵デベロッパーサイトアドベントカレンダー2026](/events/advent-calendar/2026/)第18日目の記事です。
 
 初投稿です。
@@ -3129,3 +3120,11 @@ EOF
 ![Yocto RT・負荷ありのOSだけの応答を、オシロスコープで見た画面](/img/robotics/ros/ros2-yocto-rt-scope-cal-c2-load-m5a.png)
 *<a id="fig-b-1"></a>図B-1　オシロスコープの画面。CH2（水色）がピン38の入力パルス、CH1（黄色）がピン40の応答。時間軸は200µs/div、トリガはCH2の立ち上がり1.65V。Yocto RT・負荷ありの、OSだけの応答の較正で撮った1画面で、右の測定値の欄は切り落とした。この条件のオシロスコープの読み取り500回は、平均36.9µs、最大72.4µs*
 
+<style>
+.post__content h5 {
+  font-size: 1.15rem;
+  font-weight: 600;
+  margin-top: 1.5rem;
+  margin-bottom: 0.5rem;
+}
+</style>

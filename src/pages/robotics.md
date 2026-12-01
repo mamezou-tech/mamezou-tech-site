@@ -96,6 +96,7 @@ enTitle: Robotics
 
 - [ROS2 の UI 開発に Tauri を使用した話](/robotics/ros/ros2-tauri/)
 - [【ROS】Pilz Industrial Motion Plannerを使ってみた](/robotics/pilz/pilz)
+- [ROS 2の1ms周期の制御は、ROCK 5CのUbuntuで回せるか ― UbuntuとYoctoで測った](/robotics/ros/ros2-yocto-rt-rock5c/)
 
 ## AI
 

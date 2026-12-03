@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="182" viewBox="0 0 1080 182" role="img" aria-labelledby="title desc" xml:lang="ja">
+  <title id="title">プロンプト最適化の実験手順</title>
+  <desc id="desc">第1段階　旧モデル（数年前にプロンプト集を作り込む場面）。詳細化（プロンプトを作り込む）→ 評価①（作り込み前後で品質が上がるか）。第2段階　新モデル（今、そのプロンプト集を見直す場面）。簡略化（プロンプトを簡略化する）→ 評価②（簡略化後も品質を保てるか）。</desc>
+  <style>
+    text { font-family: "Yu Gothic", Meiryo, sans-serif; }
+    .stage { font-size: 21px; font-weight: 700; }
+    .context { font-size: 17px; font-weight: 500; }
+    .step { font-size: 24px; font-weight: 700; }
+    .detail { font-size: 16px; }
+  </style>
+  <rect width="1080" height="182" rx="12" fill="#fff"/>
+  <text x="20" y="36" class="stage" fill="#194e65">第1段階　旧モデル<tspan class="context">（数年前にプロンプト集を作り込む場面）</tspan></text>
+  <text x="550" y="36" class="stage" fill="#185640">第2段階　新モデル<tspan class="context">（今、そのプロンプト集を見直す場面）</tspan></text>
+  <path d="M20 50H533" stroke="#87afbf" stroke-width="2"/>
+  <path d="M550 50H1060" stroke="#82af9e" stroke-width="2"/>
+  <g text-anchor="middle" fill="#194e65">
+    <path d="M20 65H258l24 48-24 48H20Z" fill="#dfedf3"/>
+    <text class="step" x="142" y="107">詳細化</text>
+    <text class="detail" x="142" y="137">プロンプトを作り込む</text>
+  </g>
+  <g text-anchor="middle" fill="#194e65">
+    <path d="M264 65H519l24 48-24 48H264l24-48Z" fill="#cbe1ec"/>
+    <text class="step" x="402" y="107">評価①</text>
+    <text class="detail" x="402" y="137">作り込み前後で品質が上がるか</text>
+  </g>
+  <g text-anchor="middle" fill="#185640">
+    <path d="M525 65H781l24 48-24 48H525l24-48Z" fill="#dceee5"/>
+    <text class="step" x="664" y="107">簡略化</text>
+    <text class="detail" x="664" y="137">プロンプトを簡略化する</text>
+  </g>
+  <g text-anchor="middle" fill="#185640">
+    <path d="M787 65H1036l24 48-24 48H787l24-48Z" fill="#c5e1d3"/>
+    <text class="step" x="928" y="107">評価②</text>
+    <text class="detail" x="928" y="137">簡略化後も品質を保てるか</text>
+  </g>
+</svg>

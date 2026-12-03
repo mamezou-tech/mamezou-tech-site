@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="206" viewBox="0 0 1000 206" role="img" aria-labelledby="title desc" xml:lang="ja">
+  <title id="title">生成モデル・評価器・最適化器のループ</title>
+  <desc id="desc">生成モデルの出力を評価器が採点し、点数と理由を最適化器に渡す。最適化器は、最適化されたプロンプトを生成モデルに返す。</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#395a65"/>
+    </marker>
+  </defs>
+  <style>
+    text { font-family: "Yu Gothic", Meiryo, sans-serif; text-anchor: middle; fill: #183c48; }
+    .role { font-size: 24px; font-weight: bold; }
+    .action, .label { font-size: 16px; }
+    .label { font-weight: bold; }
+    .link { fill: none; stroke: #395a65; stroke-width: 2.5; marker-end: url(#arrow); }
+  </style>
+  <rect width="1000" height="206" rx="12" fill="#fff"/>
+  <g>
+    <rect x="15" y="24" width="244" height="96" rx="10" fill="#dfedf3"/>
+    <text x="137" y="65" class="role">生成モデル</text>
+    <text x="137" y="95" class="action">プロンプトに従って出力する</text>
+  </g>
+  <g>
+    <rect x="375" y="24" width="235" height="96" rx="10" fill="#e7efed"/>
+    <text x="492.5" y="65" class="role">評価器</text>
+    <text x="492.5" y="95" class="action">同じ基準で出力を採点する</text>
+  </g>
+  <g>
+    <rect x="726" y="24" width="259" height="96" rx="10" fill="#d6eade"/>
+    <text x="855.5" y="65" class="role">最適化器</text>
+    <text x="855.5" y="95" class="action">現在のプロンプトの修正案を作る</text>
+  </g>
+  <text x="317" y="60" class="label">出力</text>
+  <path class="link" d="M264 73H370"/>
+  <text x="668" y="60" class="label">点数と理由</text>
+  <path class="link" d="M615 73H721"/>
+  <path class="link" d="M855.5 120V161Q855.5 172 844.5 172H148Q137 172 137 161V124"/>
+  <text x="496" y="159" class="label">最適化されたプロンプト</text>
+</svg>

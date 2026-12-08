@@ -100,23 +100,32 @@ AliExpressの独身の日セールで、Radxaの[ROCK 5C](https://docs.radxa.com
 Ubuntuのままカーネルだけを自分でビルドして入れ替える方法もありますが、本記事ではまだ試していません。
 
 そこで、比べる相手として、[Yocto](https://www.yoctoproject.org/)で標準カーネルとPREEMPT_RTカーネルのイメージを組みました。
-ROS 2は、どれもJazzyで、DDSもJazzyの既定のFast DDSの同じ版です。
 Yoctoはカーネルを含めてソースからイメージをビルドするので、初回のビルドに数時間かかりますが、カーネルの更新も自分で取り込めます。
 Yocto RTは、Yocto標準のカーネルの設定に`CONFIG_PREEMPT_RT=y`を追加して作りました。
 これに伴い、THP（大きなページをカーネルが自動で使う仕組み）のような、PREEMPT_RTと両立しない設定は自動で外れます。
-3つのOSのカーネルと、ROS 2とDDSの版を[表2-1](#tbl-2-1)に示します。
+3つのOSのカーネルの違いを[表2-1](#tbl-2-1)に示します。
 
-<em style="display:block;color:#93a5b1;font-size:.95rem;line-height:1.3"><a id="tbl-2-1"></a>表2-1　比べた3つのOS（カーネル、ROS 2、DDS）</em>
+<em style="display:block;color:#93a5b1;font-size:.95rem;line-height:1.3"><a id="tbl-2-1"></a>表2-1　比べた3つのOSのカーネル</em>
 
-| OS | カーネル | プリエンプションの方式 | ROS 2とDDS |
-|---|---|---|---|
-| Ubuntu | ubuntu-rockchip v2.4.0（Ubuntu 24.04のServer）の<br>`6.1.0-1025-rockchip` | PREEMPT_VOLUNTARY | ROS 2 Jazzy<br>Fast DDS 2.14.7 |
-| Yocto標準 | Yocto Wrynoseの<br>`linux-yocto` 6.18.52 | PREEMPT | 同上 |
-| Yocto RT | 同上 | PREEMPT_RT | 同上 |
+| OS | カーネル | プリエンプションの方式 |
+|---|---|---|
+| Ubuntu | ubuntu-rockchip v2.4.0（Ubuntu 24.04のServer）の<br>`6.1.0-1025-rockchip` | PREEMPT_VOLUNTARY |
+| Yocto標準 | Yocto Wrynoseの<br>`linux-yocto` 6.18.52 | PREEMPT |
+| Yocto RT | 同上 | PREEMPT_RT |
 
 プリエンプションの方式は、カーネルの処理を途中で中断して、優先度の高いタスクに切り替えられる範囲の設定です。
 PREEMPT_VOLUNTARYは決めた場所だけで、PREEMPTはスピンロックを持つ間などのクリティカルセクションの外で切り替えます。
 PREEMPT_RTは、さらにスピンロックの多くを中断できるロックに置き換え、割り込みの処理もスレッドにして、切り替えられる範囲を広げます（[`Kconfig.preempt`](https://raw.githubusercontent.com/torvalds/linux/v6.18/kernel/Kconfig.preempt)）。
+
+ROS 2とDDSは、3つのOSで同じ版を使いました（[表2-2](#tbl-2-2)）。
+DDSは、ROS 2 Jazzyの既定のFast DDSです。
+
+<em style="display:block;color:#93a5b1;font-size:.95rem;line-height:1.3"><a id="tbl-2-2"></a>表2-2　3つのOSで共通のROS 2とDDS</em>
+
+| ソフトウェア | 版 |
+|---|---|
+| ROS 2 | Jazzy |
+| DDS | Fast DDS 2.14.7 |
 
 ### 2.2 測った4つの指標
 

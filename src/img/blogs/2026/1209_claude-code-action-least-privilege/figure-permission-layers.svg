@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="706" viewBox="0 0 1120 706" role="img"><title>Claude Code Actionの権限制御</title><desc>モデルは次に使うツールを選び、ツールの提供範囲と操作の許可・拒否はClaude Codeの設定で決まる。実行環境とGitHubのリソースの権限は、それとは別に制御する。</desc><defs><marker id="arrow" markerWidth="9" markerHeight="9" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#66768a"/></marker></defs><rect width="100%" height="100%" fill="#fff"/>
+<text x="42" y="49" font-family="Noto Sans CJK JP, Hiragino Sans, Meiryo, sans-serif" font-size="30" font-weight="700" fill="#203047" text-anchor="start">Claude Code Actionの権限制御</text>
+<text x="42" y="82" font-family="Noto Sans CJK JP, Hiragino Sans, Meiryo, sans-serif" font-size="19" font-weight="400" fill="#526477" text-anchor="start">どのツールを使うかはモデルが選び、使えるか・確認なしで動くかは設定で決まる</text>
+<rect x="42" y="108" width="1036" height="458" rx="12" fill="#f8fafc" stroke="#a8b6c7" stroke-width="1.5"/>
+<text x="64" y="141" font-family="Noto Sans CJK JP, Hiragino Sans, Meiryo, sans-serif" font-size="21" font-weight="700" fill="#203047" text-anchor="start">GitHub Actionsのジョブ</text>
+<rect x="64" y="157" width="992" height="53" rx="12" fill="#e9eef5" stroke="#d0dae6" stroke-width="1.5"/>
+<text x="84" y="190" font-family="Noto Sans CJK JP, Hiragino Sans, Meiryo, sans-serif" font-size="22" font-weight="700" fill="#203047" text-anchor="start">Claude Code Action</text>
+<text x="340" y="190" font-family="Noto Sans CJK JP, Hiragino Sans, Meiryo, sans-serif" font-size="19" font-weight="400" fill="#526477" text-anchor="start">Claude Codeを起動し、設定を渡す</text>
+<rect x="64" y="224" width="992" height="320" rx="12" fill="#fff" stroke="#9aafc7" stroke-width="1.5"/>
+<text x="84" y="254" font-family="Noto Sans CJK JP, Hiragino Sans, Meiryo, sans-serif" font-size="21" font-weight="700" fill="#203047" text-anchor="start">Claude Code</text>
+<rect x="84" y="272" width="286" height="96" rx="12" fill="#eaf1fa" stroke="#a5bedc" stroke-width="1.5"/>
+<text x="227" y="305" font-family="Noto Sans CJK JP, Hiragino Sans, Meiryo, sans-serif" font-size="23" font-weight="700" fill="#203047" text-anchor="middle">モデルの判断</text>
+<text x="227" y="338" font-family="Noto Sans CJK JP, Hiragino Sans, Meiryo, sans-serif" font-size="19" font-weight="400" fill="#203047" text-anchor="middle">次に使うツールを選ぶ</text>
+<rect x="414" y="272" width="622" height="96" rx="12" fill="#edf5f2" stroke="#a2c3b4" stroke-width="1.5"/>
+<text x="434" y="305" font-family="Noto Sans CJK JP, Hiragino Sans, Meiryo, sans-serif" font-size="23" font-weight="700" fill="#203047" text-anchor="start">ツールの提供範囲</text>
+<text x="434" y="338" font-family="Noto Sans CJK JP, Hiragino Sans, Meiryo, sans-serif" font-size="19" font-weight="400" fill="#203047" text-anchor="start">--tools（組み込みツール）、MCPサーバーの追加</text>
+<path d="M370 320 L409 320" fill="none" stroke="#66768a" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="84" y="390" width="952" height="132" rx="12" fill="#f5f8fc" stroke="#bdcadb" stroke-width="1.5"/>
+<text x="104" y="424" font-family="Noto Sans CJK JP, Hiragino Sans, Meiryo, sans-serif" font-size="23" font-weight="700" fill="#203047" text-anchor="start">操作の許可・拒否</text>
+<text x="104" y="459" font-family="Noto Sans CJK JP, Hiragino Sans, Meiryo, sans-serif" font-size="20" font-weight="400" fill="#203047" text-anchor="start">--allowedTools：確認なしで動く操作</text>
+<text x="104" y="490" font-family="Noto Sans CJK JP, Hiragino Sans, Meiryo, sans-serif" font-size="19" font-weight="400" fill="#203047" text-anchor="start">拒否のルール：実行させない操作</text>
+<text x="554" y="459" font-family="Noto Sans CJK JP, Hiragino Sans, Meiryo, sans-serif" font-size="19" font-weight="400" fill="#203047" text-anchor="start">権限モード（--permission-mode）</text>
+<text x="554" y="490" font-family="Noto Sans CJK JP, Hiragino Sans, Meiryo, sans-serif" font-size="19" font-weight="400" fill="#203047" text-anchor="start">ルールで決まらない操作の扱い</text>
+<path d="M725 368 L725 385" fill="none" stroke="#66768a" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M300 566 L300 592" fill="none" stroke="#66768a" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M820 566 L820 592" fill="none" stroke="#66768a" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="42" y="600" width="507" height="84" rx="12" fill="#f8fafc" stroke="#bdcadb" stroke-width="1.5"/>
+<text x="62" y="631" font-family="Noto Sans CJK JP, Hiragino Sans, Meiryo, sans-serif" font-size="23" font-weight="700" fill="#203047" text-anchor="start">実行環境</text>
+<text x="62" y="660" font-family="Noto Sans CJK JP, Hiragino Sans, Meiryo, sans-serif" font-size="19" font-weight="400" fill="#203047" text-anchor="start">OS・ファイル・ネットワークの制御</text>
+<rect x="571" y="600" width="507" height="84" rx="12" fill="#f8fafc" stroke="#bdcadb" stroke-width="1.5"/>
+<text x="591" y="631" font-family="Noto Sans CJK JP, Hiragino Sans, Meiryo, sans-serif" font-size="23" font-weight="700" fill="#203047" text-anchor="start">GitHubのリソース</text>
+<text x="591" y="660" font-family="Noto Sans CJK JP, Hiragino Sans, Meiryo, sans-serif" font-size="19" font-weight="400" fill="#203047" text-anchor="start">permissions：GITHUB_TOKENの権限</text>
+</svg>

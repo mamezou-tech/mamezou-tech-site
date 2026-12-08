@@ -1,5 +1,5 @@
 ---
-title: Claude Code Actionのレビューを最小権限で設計する
+title: Claude Code Actionのレビューを責務の分離と最小権限で設計する
 date: 2026-12-09
 author: takahiro-maeda
 adventCalendarUrl: https://developer.mamezou-tech.com/events/advent-calendar/2026/

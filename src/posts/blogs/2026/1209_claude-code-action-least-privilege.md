@@ -3,7 +3,7 @@ title: Claude Code Actionのレビューを最小権限で設計する
 date: 2026-12-09
 author: takahiro-maeda
 adventCalendarUrl: https://developer.mamezou-tech.com/events/advent-calendar/2026/
-tags: [Claude Code Action, Claude Code, GitHub Actions, CI/CD, 生成AI, advent2026]
+tags: [Claude Code Action, Claude Code, GitHub Actions, AIエージェント, 生成AI, advent2026]
 image: true
 ---
 
@@ -17,7 +17,7 @@ Claude Code Actionは、AIエージェントをGitHubでの開発に組み込め
 
 導入は手軽ですが、その分、Claudeにどのツールが渡され、どの操作が確認なしで動くのかまでは、意識しないまま使い始めることも多いのではないでしょうか。AIに与えた機能や権限が広いほど、意図しない操作の影響も大きくなります。実際に、Claude Code Actionを例にCI/CDのセキュリティを論じた記事も公開されています（[Microsoft Security Blog](https://microsoft.com/en-us/security/blog/2026/06/05/securing-ci-cd-in-agentic-world-claude-code-github-action-case)、2026/06/05）。
 
-安全性を高める役割は、提供者と利用者の双方にあります。Anthropicはauto mode[^auto]や実行環境の封じ込め[^contain]に取り組んでいますが、利用者の側でも、AIに何を任せ、何を許すかを設計する必要があります。
+安全性を高める役割は、提供者と利用者の双方にあります。Anthropicはauto mode[^auto]や実行環境の封じ込め[^contain]に取り組んでいますが、利用者側でも、AIに何を任せ、何を許すかを設計する必要があります。
 
 筆者は、レビューの再現性と安全性の背景に、性質の異なる3つの問題があると考えています。
 
@@ -35,8 +35,7 @@ Claude Code Actionは、AIエージェントをGitHubでの開発に組み込め
 
 そこで本記事では、Claude Code Actionの使い方の一つであるPRのレビューをテーマに、権限の設計を考えます。まず、Claude Code Actionで使えるツールと制御の方法を整理します。そのうえで、AIに任せる責務を分けることを起点に、最小権限と使いやすさを両立させる設計を考えます。操作の範囲は開発者が決め、その内側の調査や判断はAIに任せる、という考え方です。最後に、この設計を考えるうえで行った小さな動作確認の結果を紹介します。
 
-:::info
-**本記事のポイント**
+:::info **本記事のポイント**
 
 - `--allowedTools` は確認なしで動く操作を決める設定で、提供されるツールは減りません。ツールそのものを絞るのは `--tools` です（動作確認では30個から4個に減りました）。
 - 同じ事前許可の設定でも、権限モード（`--permission-mode`）によって操作の扱いが変わりました。
@@ -46,8 +45,7 @@ Claude Code Actionは、AIエージェントをGitHubでの開発に組み込め
 
 # 2. Claude Code Actionの仕組みと権限制御
 
-:::info
-**検証したClaudeのバージョン**
+:::info **検証したClaudeのバージョン**
 
 - 実測：claude-code-action v1.0.286（SHA `acfe7992852970efb4fee683d63d628e3e52df67` で固定）、Claude Code 2.1.330、モデル `claude-sonnet-5-5`。Claudeの認証はOAuthです。
 :::

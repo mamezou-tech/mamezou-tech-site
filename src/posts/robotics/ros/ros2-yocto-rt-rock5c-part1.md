@@ -1,5 +1,5 @@
 ---
-title: ROS 2の1ms周期の制御を、ROCK 5CのUbuntuとYoctoで測って分かった6つのこと
+title: ROS 2の1ms周期の制御を、ROCK 5CのUbuntuとYoctoのカーネル3種で測って分かった6つのこと
 author: maruyama-tomotaka
 date: 2026-12-18
 image: true

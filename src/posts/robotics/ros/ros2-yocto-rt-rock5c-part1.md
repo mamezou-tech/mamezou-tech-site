@@ -100,19 +100,19 @@ AliExpressの独身の日セールで、Radxaの[ROCK 5C](https://docs.radxa.com
 Ubuntuのままカーネルだけを自分でビルドして入れ替える方法もありますが、本記事ではまだ試していません。
 
 そこで、比べる相手として、[Yocto](https://www.yoctoproject.org/)で標準カーネルとPREEMPT_RTカーネルのイメージを組みました。
-ROS 2は、どれもJazzyです。
+ROS 2は、どれもJazzyで、DDSもJazzyの既定のFast DDSの同じ版です。
 Yoctoはカーネルを含めてソースからイメージをビルドするので、初回のビルドに数時間かかりますが、カーネルの更新も自分で取り込めます。
 Yocto RTは、Yocto標準のカーネルの設定に`CONFIG_PREEMPT_RT=y`を追加して作りました。
 これに伴い、THP（大きなページをカーネルが自動で使う仕組み）のような、PREEMPT_RTと両立しない設定は自動で外れます。
-3つのOSの違いを[表2-1](#tbl-2-1)に示します。
+3つのOSのカーネルと、ROS 2とDDSの版を[表2-1](#tbl-2-1)に示します。
 
-<em style="display:block;color:#93a5b1;font-size:.95rem;line-height:1.3"><a id="tbl-2-1"></a>表2-1　比べた3つのOS</em>
+<em style="display:block;color:#93a5b1;font-size:.95rem;line-height:1.3"><a id="tbl-2-1"></a>表2-1　比べた3つのOS（カーネル、ROS 2、DDS）</em>
 
-| OS | カーネル | プリエンプションの方式 |
-|---|---|---|
-| Ubuntu | ubuntu-rockchip v2.4.0（Ubuntu 24.04のServer）の<br>`6.1.0-1025-rockchip` | PREEMPT_VOLUNTARY |
-| Yocto標準 | Yocto Wrynoseの<br>`linux-yocto` 6.18.52 | PREEMPT |
-| Yocto RT | 同上 | PREEMPT_RT |
+| OS | カーネル | プリエンプションの方式 | ROS 2とDDS |
+|---|---|---|---|
+| Ubuntu | ubuntu-rockchip v2.4.0（Ubuntu 24.04のServer）の<br>`6.1.0-1025-rockchip` | PREEMPT_VOLUNTARY | ROS 2 Jazzy<br>Fast DDS 2.14.7 |
+| Yocto標準 | Yocto Wrynoseの<br>`linux-yocto` 6.18.52 | PREEMPT | 同上 |
+| Yocto RT | 同上 | PREEMPT_RT | 同上 |
 
 プリエンプションの方式は、カーネルの処理を途中で中断して、優先度の高いタスクに切り替えられる範囲の設定です。
 PREEMPT_VOLUNTARYは決めた場所だけで、PREEMPTはスピンロックを持つ間などのクリティカルセクションの外で切り替えます。

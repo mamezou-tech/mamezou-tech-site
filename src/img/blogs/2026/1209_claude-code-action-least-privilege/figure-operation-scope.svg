@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1120" height="680" viewBox="0 0 1120 680" role="img"><title>責務から必要な権限を導く</title><desc>開発者が責務を決め、必要な操作を選び、AIが調査・分析を行い、人が結果を確認する設計例</desc><defs><marker id="arrow" markerWidth="9" markerHeight="9" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#66768a"/></marker></defs><rect width="100%" height="100%" fill="#fff"/>
 <text x="42" y="49" font-family="Noto Sans CJK JP, Hiragino Sans, Meiryo, sans-serif" font-size="30" font-weight="700" fill="#203047" text-anchor="start">責務から必要な権限を導く</text>
-<text x="42" y="82" font-family="Noto Sans CJK JP, Hiragino Sans, Meiryo, sans-serif" font-size="19" font-weight="400" fill="#526477" text-anchor="start">操作の範囲を設計し、その内側で AI の判断を活かす</text>
+<text x="42" y="82" font-family="Noto Sans CJK JP, Hiragino Sans, Meiryo, sans-serif" font-size="19" font-weight="400" fill="#526477" text-anchor="start">操作の範囲を設計し、その内側でAIの判断を活かす</text>
 <rect x="42" y="110" width="1036" height="88" rx="12" fill="#eaf1fa" stroke="#a5bedc" stroke-width="1.5"/>
 <text x="64" y="143" font-family="Noto Sans CJK JP, Hiragino Sans, Meiryo, sans-serif" font-size="23" font-weight="700" fill="#203047" text-anchor="start">開発者が決める</text>
 <text x="64" y="175" font-family="Noto Sans CJK JP, Hiragino Sans, Meiryo, sans-serif" font-size="20" font-weight="400" fill="#203047" text-anchor="start">責務：変更に起因する問題を見つけ、根拠とともに報告する</text>
@@ -10,22 +10,22 @@
 <rect x="64" y="276" width="682" height="266" rx="12" fill="#edf5f2" stroke="#81ad99" stroke-width="1.5"/>
 <text x="84" y="308" font-family="Noto Sans CJK JP, Hiragino Sans, Meiryo, sans-serif" font-size="23" font-weight="700" fill="#203047" text-anchor="start">許可する能力</text>
 <rect x="84" y="326" width="294" height="76" rx="12" fill="#fff" stroke="#b3cfc2" stroke-width="1.5"/>
-<text x="104" y="356" font-family="Noto Sans CJK JP, Hiragino Sans, Meiryo, sans-serif" font-size="20" font-weight="700" fill="#203047" text-anchor="start">基本：Read / Glob / Grep</text>
+<text x="104" y="356" font-family="Noto Sans CJK JP, Hiragino Sans, Meiryo, sans-serif" font-size="20" font-weight="700" fill="#203047" text-anchor="start">基本：Read・Glob・Grep</text>
 <text x="104" y="383" font-family="Noto Sans CJK JP, Hiragino Sans, Meiryo, sans-serif" font-size="18" font-weight="400" fill="#526477" text-anchor="start">コードの参照・探索</text>
 <rect x="394" y="326" width="332" height="76" rx="12" fill="#fff" stroke="#b3cfc2" stroke-width="1.5"/>
-<text x="414" y="356" font-family="Noto Sans CJK JP, Hiragino Sans, Meiryo, sans-serif" font-size="18" font-weight="700" fill="#203047" text-anchor="start">追加：Bash / WebFetch / MCP</text>
-<text x="414" y="383" font-family="Noto Sans CJK JP, Hiragino Sans, Meiryo, sans-serif" font-size="18" font-weight="400" fill="#526477" text-anchor="start">Skill なども必要に応じて選択</text>
+<text x="414" y="356" font-family="Noto Sans CJK JP, Hiragino Sans, Meiryo, sans-serif" font-size="18" font-weight="700" fill="#203047" text-anchor="start">追加：Bash・WebFetch・MCP</text>
+<text x="414" y="383" font-family="Noto Sans CJK JP, Hiragino Sans, Meiryo, sans-serif" font-size="18" font-weight="400" fill="#526477" text-anchor="start">Skillなども用途とリスクに応じて</text>
 <rect x="84" y="420" width="642" height="102" rx="12" fill="#eaf1fa" stroke="#a5bedc" stroke-width="1.5"/>
-<text x="104" y="453" font-family="Noto Sans CJK JP, Hiragino Sans, Meiryo, sans-serif" font-size="22" font-weight="700" fill="#203047" text-anchor="start">AI に任せる判断</text>
-<text x="104" y="484" font-family="Noto Sans CJK JP, Hiragino Sans, Meiryo, sans-serif" font-size="19" font-weight="400" fill="#203047" text-anchor="start">関連コードの選択・調査順序・影響分析・指摘</text>
+<text x="104" y="453" font-family="Noto Sans CJK JP, Hiragino Sans, Meiryo, sans-serif" font-size="22" font-weight="700" fill="#203047" text-anchor="start">AIに任せる判断</text>
+<text x="104" y="484" font-family="Noto Sans CJK JP, Hiragino Sans, Meiryo, sans-serif" font-size="19" font-weight="400" fill="#203047" text-anchor="start">読むファイル・調べる順序・影響の分析・問題の指摘</text>
 <rect x="766" y="276" width="290" height="266" rx="12" fill="#f5f6f8" stroke="#cbd5e1" stroke-width="1.5"/>
 <text x="786" y="308" font-family="Noto Sans CJK JP, Hiragino Sans, Meiryo, sans-serif" font-size="21" font-weight="700" fill="#203047" text-anchor="start">原則として範囲外</text>
 <text x="786" y="354" font-family="Noto Sans CJK JP, Hiragino Sans, Meiryo, sans-serif" font-size="19" font-weight="400" fill="#203047" text-anchor="start">コードの変更・修正</text>
 <text x="786" y="392" font-family="Noto Sans CJK JP, Hiragino Sans, Meiryo, sans-serif" font-size="19" font-weight="400" fill="#203047" text-anchor="start">任意のコマンド実行</text>
-<text x="786" y="430" font-family="Noto Sans CJK JP, Hiragino Sans, Meiryo, sans-serif" font-size="19" font-weight="400" fill="#203047" text-anchor="start">不要な外部書き込み</text>
+<text x="786" y="430" font-family="Noto Sans CJK JP, Hiragino Sans, Meiryo, sans-serif" font-size="19" font-weight="400" fill="#203047" text-anchor="start">GitHubへの書き込み</text>
 <text x="786" y="482" font-family="Noto Sans CJK JP, Hiragino Sans, Meiryo, sans-serif" font-size="18" font-weight="400" fill="#526477" text-anchor="start">PRコメントへの投稿は</text>
-<text x="786" y="508" font-family="Noto Sans CJK JP, Hiragino Sans, Meiryo, sans-serif" font-size="18" font-weight="400" fill="#526477" text-anchor="start">別の責務として設計</text>
+<text x="786" y="508" font-family="Noto Sans CJK JP, Hiragino Sans, Meiryo, sans-serif" font-size="18" font-weight="400" fill="#526477" text-anchor="start">別のジョブに任せる</text>
 <path d="M560 564 L560 589" fill="none" stroke="#66768a" stroke-width="2" marker-end="url(#arrow)"/>
 <rect x="42" y="598" width="1036" height="58" rx="12" fill="#e9eef5" stroke="#bdcadb" stroke-width="1.5"/>
-<text x="560" y="635" font-family="Noto Sans CJK JP, Hiragino Sans, Meiryo, sans-serif" font-size="21" font-weight="700" fill="#203047" text-anchor="middle">根拠付きレビュー結果  →  人が確認・採否を判断  →  設計を見直す</text>
+<text x="560" y="635" font-family="Noto Sans CJK JP, Hiragino Sans, Meiryo, sans-serif" font-size="21" font-weight="700" fill="#203047" text-anchor="middle">根拠のあるレビュー結果  →  人が確認して採否を判断  →  設計を見直す</text>
 </svg>

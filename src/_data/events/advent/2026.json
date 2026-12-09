@@ -62,7 +62,8 @@
       "date": "9",
       "author": "takahiro-maeda",
       "githubUser": "Death-True2",
-      "title": "何か書きます（LLM or AIDD or CICD関連）"
+      "title": "Claude Code Actionのレビューを責務の分離と最小権限で設計する",
+      "url": "/blogs/2026/12/09/claude-code-action-least-privilege/"
     },
     {
       "date": "10",

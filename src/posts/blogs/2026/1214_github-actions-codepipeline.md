@@ -2,10 +2,11 @@
 title: (記事のタイトル)
 author: hirokazu-niwa
 adventCalendarUrl: https://developer.mamezou-tech.com/events/advent-calendar/2026/
+image: true
 # 公開日として設定されますので、それを考慮した日付にするようにしてください
 date: 2026-12-14
 # 以下のタグは任意です。つけるものあれば追加してください。まず既存タグ(トップページにあります)に使えるものがあるかを確認してください。なければ新規に作成してもらって大丈夫です
-tags: [aws, codebuild, codepipeline, ecs, github, advent2026]
+tags: [AWS, CodeBuild, codepipeline, ECS, GitHub, advent2026]
 ---
 
 これは[豆蔵デベロッパーサイトアドベントカレンダー2026](/events/advent-calendar/2026/)第10日目の記事です。

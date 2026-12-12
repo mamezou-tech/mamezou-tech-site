@@ -202,7 +202,7 @@ Self-hosted Runnerが使えない状況だと、CodeBuildをGithub Self-hosted R
 そこで、ここからはパターン③の構成内容を軽く紹介しようかと思います。
 
 【簡易版CI/CD構成図】
-![採用した CI/CD の構成（詳細）](/img/blogs/2026/1214_github-actions-codepipeline/02_構成図_CI/CD.drawio.png)
+![採用した CI/CD の構成（詳細）](/img/blogs/2026/1214_github-actions-codepipeline/02_構成図_CICD.drawio.png)
 
 以降の小段落で、
 - 構成においての処理の流れ

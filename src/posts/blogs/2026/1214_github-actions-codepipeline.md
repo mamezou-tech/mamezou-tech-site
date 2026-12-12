@@ -1,5 +1,5 @@
 ---
-title: (記事のタイトル)
+title: 制約が多い企業AWS環境で考え抜いた！GitHub Actions × CodePipeline のCI/CD設計
 author: hirokazu-niwa
 adventCalendarUrl: https://developer.mamezou-tech.com/events/advent-calendar/2026/
 image: true
@@ -10,8 +10,6 @@ tags: [AWS, CodeBuild, codepipeline, ECS, GitHub, advent2026]
 ---
 
 これは[豆蔵デベロッパーサイトアドベントカレンダー2026](/events/advent-calendar/2026/)第10日目の記事です。
-
-# 標準のコンテナ基盤づくりで考えた、GitHub Actions × CodePipeline の CI/CD 設計（制約のある環境編）
 
 ## はじめに
 

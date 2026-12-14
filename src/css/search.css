@@ -388,3 +388,28 @@ body.aa-Detached {
   border-radius: 0;
   box-shadow: none;
 }
+
+/* ---- Search by Algolia ---- */
+.mz-search-powered {
+  display: flex;
+  justify-content: flex-end;
+  padding: 0.4rem 0.9rem;
+  border-top: 1px solid var(--mzs-border);
+  position: sticky; /* スクロールしても下端に残す */
+  bottom: 0;
+  background: var(--mzs-bg);
+}
+.mz-search-powered a {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 24px;
+  color: var(--mzs-muted);
+  font-size: 0.7rem;
+  text-decoration: none;
+}
+.mz-search-powered img {
+  display: block;
+  width: 64px;
+  height: 18px;
+}

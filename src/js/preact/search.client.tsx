@@ -90,6 +90,26 @@ function Highlight({ text, query }: { text: string; query: string }) {
   );
 }
 
+// 公式の「Search by Algolia」表記(ロゴ画像は旧 Netlify 用UIが表示していたものと同じ)
+const PoweredBy = () => (
+  <div class="mz-search-powered">
+    <a
+      href="https://www.algolia.com/"
+      target="_blank"
+      rel="noopener"
+      aria-label="Search by Algolia"
+    >
+      <span>Search by</span>
+      <img
+        src="/img/logo/algolia-logo.svg"
+        alt="Algolia"
+        width="64"
+        height="18"
+      />
+    </a>
+  </div>
+);
+
 export function render({ target }: { target: HTMLElement | null }) {
   if (!target) return;
 
@@ -328,13 +348,25 @@ export function render({ target }: { target: HTMLElement | null }) {
         },
       ];
     },
+    render({ children, render }, root) {
+      render(
+        <>
+          {children}
+          <PoweredBy />
+        </>,
+        root,
+      );
+    },
     renderNoResults({ state, render }, root) {
       render(
-        <div class="aa-PanelLayout mz-search-empty" role="status">
-          {failed
-            ? "検索中にエラーが発生しました。時間をおいて再度お試しください"
-            : `「${state.query}」に一致する記事・執筆者・タグが見つかりませんでした`}
-        </div>,
+        <>
+          <div class="aa-PanelLayout mz-search-empty" role="status">
+            {failed
+              ? "検索中にエラーが発生しました。時間をおいて再度お試しください"
+              : `「${state.query}」に一致する記事・執筆者・タグが見つかりませんでした`}
+          </div>
+          <PoweredBy />
+        </>,
         root,
       );
     },

@@ -2,7 +2,7 @@
 title: 生成AIの「スキル」のすすめ — Claude Codeでいろんな作り方を試してみた
 author: kenta-ishihara
 date: 2026-12-15
-tags: [生成AI, Agent Skills, Claude Code, advent2026]
+tags: [Agent Skills, 生成AI, Claude Code, advent2026]
 image: true
 adventCalendarUrl: https://developer.mamezou-tech.com/events/advent-calendar/2026/
 ---

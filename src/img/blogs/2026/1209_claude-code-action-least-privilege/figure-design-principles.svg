@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="556" viewBox="0 0 900 556" role="img" aria-labelledby="title desc">
+<title id="title">責務の分離から最小権限と使いやすさを設計する</title><desc id="desc">責務の分離を起点として、不要な操作を除き、必要な能力と判断の柔軟性を残す。安全性と実用性の両立を目指す設計思想。</desc>
+<rect width="900" height="556" fill="#fff"/><g font-family="'Noto Sans CJK JP','Hiragino Sans',Meiryo,sans-serif" text-anchor="middle" fill="#24364a">
+<rect x="195" y="28" width="510" height="100" rx="12" fill="#f1f4f8" stroke="#8092a5" stroke-width="2"/><text x="450" y="67" font-size="26" font-weight="700">責務の分離</text><text x="450" y="101" font-size="20">何を誰に任せるかを決める</text>
+<g fill="none" stroke="#8191a1" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M450 128 V151 H230 V176 M450 151 H670 V176"/><path d="M223 168 L230 176 L237 168 M663 168 L670 176 L677 168"/></g>
+<rect x="40" y="179" width="380" height="165" rx="12" fill="#edf3fa" stroke="#6485a9" stroke-width="2"/><text x="230" y="220" font-size="26" font-weight="700">最小権限</text><text x="230" y="265" font-size="21">不要な操作を除く</text><text x="230" y="301" font-size="21">必要な権限を選ぶ</text>
+<rect x="480" y="179" width="380" height="165" rx="12" fill="#edf5f0" stroke="#59836d" stroke-width="2"/><text x="670" y="220" font-size="26" font-weight="700">使いやすさ</text><text x="670" y="265" font-size="21">必要な能力を残す</text><text x="670" y="301" font-size="21">調査・判断はAIに任せる</text>
+<g fill="none" stroke="#8191a1" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M230 344 V374 H670 V344 M450 374 V405"/><path d="M443 397 L450 405 L457 397"/></g>
+<rect x="110" y="410" width="680" height="116" rx="12" fill="#f1f4f8" stroke="#8092a5" stroke-width="2"/><text x="450" y="452" font-size="27" font-weight="700">責務を果たせるAIエージェント</text><text x="450" y="492" font-size="21">安全性と実用性の両立を目指す</text>
+</g></svg>

@@ -206,8 +206,14 @@ export function render({ target }: { target: HTMLElement | null }) {
           getItemUrl: ({ item }) => (item as TagItem).url,
           async getItems() {
             const { tags } = await loadTagIndex().catch(() => ({ tags: [] }));
+            // 完全一致 → 前方一致 → 記事数の多い順
+            const rank = (tag: string) => {
+              const t = normalize(tag);
+              return t === needle ? 0 : t.startsWith(needle) ? 1 : 2;
+            };
             return tags
               .filter((t) => normalize(t.tag).includes(needle))
+              .sort((x, y) => rank(x.tag) - rank(y.tag) || y.count - x.count)
               .slice(0, MAX_TAGS)
               .map((t): TagItem => ({
                 kind: "tag",
@@ -217,7 +223,9 @@ export function render({ target }: { target: HTMLElement | null }) {
               }));
           },
           templates: {
-            header: () => <div class="mz-search-heading">タグ</div>,
+            header: () => (
+              <div class="mz-search-heading mz-search-heading--tags">タグ</div>
+            ),
             item: ({ item }) => {
               const it = item as TagItem;
               return (

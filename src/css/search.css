@@ -12,6 +12,8 @@
   --mzs-border: #d9d6e4;
   --mzs-selected: #eae9f4;
   --mzs-tag: #645c9e;
+  --mzs-chip: #645c9e; /* タグチップの枠と文字 */
+  --mzs-chip-selected: #eae9f4;
   --mzs-accent: #645c9e;
   --mzs-mark: #f2ecc6;
   --mzs-overlay: rgba(0, 0, 0, 0.4);
@@ -27,6 +29,8 @@
   --mzs-muted: #bab9c1;
   --mzs-border: #514d6c;
   --mzs-selected: #48434f;
+  --mzs-chip: #f5f5f5;
+  --mzs-chip-selected: #48434f;
   --mzs-tag: #b9b0f2; /* アクセント #9185DC は文字だと 4.5:1 に届かないため明るくした */
   --mzs-accent: #9185dc;
   --mzs-mark: #4a4270;
@@ -43,6 +47,8 @@
     --mzs-muted: #bab9c1;
     --mzs-border: #514d6c;
     --mzs-selected: #48434f;
+    --mzs-chip: #f5f5f5;
+    --mzs-chip-selected: #48434f;
     --mzs-tag: #b9b0f2;
     --mzs-accent: #9185dc;
     --mzs-mark: #4a4270;
@@ -191,19 +197,56 @@ div#search {
   font-weight: 700;
   color: var(--mzs-muted);
 }
-.mz-search-tag {
-  display: flex !important;
-  justify-content: space-between;
-  gap: 1rem;
+/* ---- タグ枠: 小さなチップを横に並べる ---- */
+.mz-search-heading--tags {
+  padding: 12px 16px 4px;
+  font-size: 12px;
+}
+.aa-Source[data-autocomplete-source-id="tags"] .aa-List {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 4px 16px 12px;
+}
+.aa-Source[data-autocomplete-source-id="tags"] .aa-Item {
+  border: 1px solid var(--mzs-chip);
+  border-radius: 999px;
+  color: var(--mzs-chip);
+  font-size: 13px;
+  line-height: 1.5;
+}
+.aa-Source[data-autocomplete-source-id="tags"] .aa-Item[aria-selected="true"],
+.aa-Source[data-autocomplete-source-id="tags"] .aa-Item:hover {
+  background: var(--mzs-chip-selected);
+}
+.aa-Source[data-autocomplete-source-id="tags"] .aa-Item a.mz-search-tag {
+  display: block !important;
+  padding: 4px 10px;
+  color: inherit;
 }
 .mz-search-tag__name {
-  color: var(--mzs-tag);
   font-weight: 700;
 }
 .mz-search-tag__count {
-  color: var(--mzs-muted);
-  font-size: 0.8rem;
-  white-space: nowrap;
+  margin-left: 0.4em;
+  font-weight: 400;
+}
+.aa-Source[data-autocomplete-source-id="tags"] mark {
+  color: inherit;
+}
+@media (max-width: 768px) {
+  .aa-Source[data-autocomplete-source-id="tags"] .aa-Item {
+    font-size: 14px;
+  }
+  .aa-Source[data-autocomplete-source-id="tags"] .aa-Item a.mz-search-tag {
+    box-sizing: border-box;
+    min-height: 36px;
+    padding: 7px 12px;
+  }
+}
+.mz-search-author {
+  display: block;
 }
 .mz-search-article__title {
   display: block;

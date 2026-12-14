@@ -83,8 +83,7 @@
       "date": "14",
       "author": "hirokazu-niwa",
       "githubUser": "hirokazu-komaki",
-      "title": "制約が多い企業AWS環境で考え抜いた！GitHub Actions × CodePipeline のCI/CD設計",
-      "url": "/blogs/2026/12/14/github-actions-codepipeline/"
+      "title": "最近業務で触れることの多いGithubとAWSのCICD連携について書こうと思います"
     },
     {
       "date": "15",

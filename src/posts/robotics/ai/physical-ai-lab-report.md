@@ -149,11 +149,7 @@ UR5用のGELLOは実機の約0.5倍サイズに縮小されていますが、COB
 2. **データ転送・訓練（Ubuntu PC）**：収集したデータセットを `scp` で学習用マシンへ転送し、GPUでモデルを訓練。
 3. **推論・動作確認（Ubuntu PC）**：Followerアームとカメラを学習用マシン側に繋ぎ替えてロールアウトを実行。
 
-```mermaid
-flowchart LR
-    A[Windows PC<br>テレオペ・データ収集] -->|scpで転送| B[Ubuntu PC / RTX 5090<br>モデルの訓練]
-    B --> C[Ubuntu PC + 実機<br>推論・ロールアウト]
-```
+![検証環境](/img/robotics/ai/verification-environment.png)
 
 :::info
 **用語の補足**

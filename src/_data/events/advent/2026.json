@@ -104,7 +104,8 @@
       "date": "17",
       "author": "masayuki-kono",
       "githubUser": "masayuki-kono",
-      "title": "AIのタスク管理に Beads Rust を使ってみた"
+      "title": "Beads Rust でエージェントのタスク管理を行ってみた",
+      "url": "/blogs/2026/12/17/br-orca-agent-workflow/"
     },
     {
       "date": "18",

@@ -111,8 +111,8 @@
       "date": "18",
       "author": "tomotaka-maruyama",
       "githubUser": "maruyama-tomotaka",
-      "nonContrib": true,
-      "title": "ROS2と組込みまわりでなんか書くと思います"
+      "title": "ROS 2の1ms周期の制御を、ROCK 5CのUbuntuとYoctoのカーネル3種で測って分かった6つのこと",
+      "url": "/robotics/ros/ros2-yocto-rt-rock5c-part1/"
     },
     {
       "date": "21",

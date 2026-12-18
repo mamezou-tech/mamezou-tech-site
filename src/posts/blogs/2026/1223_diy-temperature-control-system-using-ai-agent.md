@@ -2,7 +2,7 @@
 title: AIを活用してドッキングステーションの温度制御システムをDIYしてみた
 author: shuji-morimoto
 date: 2026-12-23
-tags: [DIY,電子工作, ATtiny13A, 生成AI, advent2026]
+tags: [DIY, 電子工作, ATtiny13A, 生成AI, advent2026]
 image: true
 adventCalendarUrl: https://developer.mamezou-tech.com/events/advent-calendar/2026/
 ---

@@ -14,6 +14,7 @@ export default function* ({ search, paginate, comp }: Lume.Data) {
   for (const page of result) {
     yield {
       url: page.url,
+      searchExclude: true, // Algolia クローラーの対象外(base.njk)
       content: (
         <>
           <div className="tags">

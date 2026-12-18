@@ -16,6 +16,7 @@ export default function* ({ search, paginate, comp }: PageData) {
     for (const page of result) {
       yield {
         url: page.url,
+        searchExclude: true, // Algolia クローラーの対象外(base.njk)
         title: `“${tag}”タグの記事`,
         content: (
           <>

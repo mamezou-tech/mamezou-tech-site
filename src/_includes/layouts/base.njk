@@ -107,17 +107,10 @@
     <link href="https://unpkg.com/photoswipe@5.4.2/dist/photoswipe.css" rel="stylesheet" />
     <link rel="preload" href="https://cdn.jsdelivr.net/npm/katex@0.16.0/dist/katex.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'" integrity="sha384-Xi8rHCmBmhbuyyhbI88391ZKP2dmfnOl4rT9ZfRI7mLTdk1wblIUnrIq35nqwEvC" crossorigin="anonymous">
     <noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.0/dist/katex.min.css"></noscript>
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@algolia/algoliasearch-netlify-frontend@1/dist/algoliasearchNetlify.css" />
-<script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@algolia/algoliasearch-netlify-frontend@1/dist/algoliasearchNetlify.js"></script>
-<script type="text/javascript">
-  algoliasearchNetlify({
-    appId: '2J1G3H8B2Y',
-    apiKey: '7087c426ad52b9e852ae9a3eac8adc80',
-    siteId: '585ee948-cb8f-4598-a37f-e6304bfee394',
-    branch: 'main',
-    selector: 'div#search',
-  });
-</script>
+<link rel="stylesheet" href="/css/search.css" />
+{%- if searchExclude %}
+    <meta name="Algolia crawler" content="noindex" />
+{%- endif %}
 {%- set type = tags | eventType %}
 {%- set bgColor -%}
 {%- if type == "summer" -%}bg-summer
@@ -143,5 +136,9 @@
       </div>
     </footer>
     <script type="module" src="/js/site.js"></script>
+    <script type="module">
+      import { render } from '/js/preact/search.client.js';
+      render({ target: document.getElementById('search') });
+    </script>
   </body>
 </html>

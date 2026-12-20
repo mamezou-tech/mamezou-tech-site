@@ -118,7 +118,8 @@
       "date": "21",
       "author": "kazuyuki-shiratani",
       "githubUser": "k-shiratani",
-      "title": "何か書きます"
+      "title": "Excel設計書を自前vLLM×DoclingでAsciiDoc化！結合セルも崩さずLLM入力とPDF印刷を両立する",
+      "url": "/blogs/2026/12/21/vllm_docling_excel_to_asciidoc/"
     },
     {
       "date": "22",

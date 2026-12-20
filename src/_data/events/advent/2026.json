@@ -118,7 +118,8 @@
       "date": "21",
       "author": "kazuyuki-shiratani",
       "githubUser": "k-shiratani",
-      "title": "何か書きます"
+      "title": "Excel設計書を自前vLLM×DoclingでAsciiDoc初稿に変換―結合セルの抽出と人手補正の検証",
+      "url": "/blogs/2026/12/21/vllm_docling_excel_to_asciidoc/"
     },
     {
       "date": "22",

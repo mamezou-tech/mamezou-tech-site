@@ -3,7 +3,7 @@ title: Excel設計書を自前vLLM×DoclingでAsciiDoc初稿に変換―結合�
 author: kazuyuki-shiratani
 date: 2026-12-21
 adventCalendarUrl: https://developer.mamezou-tech.com/events/advent-calendar/2026/
-tags: [AWS, vLLM, LLM, Python, 生成AI, スポットインスタンス, Docling, AsciiDoc, Excel, advent2026]
+tags: [Docling, vLLM, Python, AsciiDoc, Excel, スポットインスタンス, AWS, LLM, 生成AI, advent2026]
 image: true
 ---
 

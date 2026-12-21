@@ -36,6 +36,12 @@ Netlifyの本番ビルドは `build-netlify.sh` 経由で `deno task build` を�
 - `deno.json` の `fmt.exclude` に `src/pages`, `src/posts`, `src/css`, `src/events`, `src/img` が含まれる。これらは `deno fmt` の対象外（記事・CSSは自動整形しない）。
 - 記事投稿のルール・手順は社内ScrapBoxの「豆蔵デベロッパーサイト」ページを参照（README.md記載）。本ファイルには重複して書かない。
 
+## 使用する言語
+
+- 回答・説明・実行結果の報告・確認の質問は、すべて日本語で書く。
+- 作成・更新するドキュメント（`docs/`、`specs/` 配下の spec・plan・tasks などの Spec Kit 成果物、`.specify/memory/constitution.md` を含む）も日本語で書く。
+- コード中の識別子、コマンド、ファイルパス、Spec Kit テンプレートの見出しなど、英語のままにする必要があるものは英語のままでよい。
+
 ## 進行中プロジェクト
 
 デザイン刷新プロジェクト（2026年、ブランチ `feature/renew-desgin-2026`）の詳細は @docs/design-renewal-2026.md を参照。

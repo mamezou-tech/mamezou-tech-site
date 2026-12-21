@@ -1,50 +1,152 @@
-# [PROJECT_NAME] Constitution
-<!-- Example: Spec Constitution, TaskFlow Constitution, etc. -->
+<!--
+Sync Impact Report（同期影響レポート）
+- バージョン: （テンプレート、未設定）→ 1.0.0
+- 変更した原則: なし（初回制定。プレースホルダーをすべて置き換えた）
+- 追加した原則:
+  I. 既存コンテンツとの互換性
+  II. デザインはFigmaを正とする
+  III. 既存スタックでシンプルに
+  IV. Playwrightによる自動テスト
+  V. プレビュー環境で検証してから本番へ
+  VI. パフォーマンスを維持する
+  VII. 多言語の一貫性
+  VIII. 無理なく続けられる進め方
+- 追加した節: 技術上の制約、開発の進め方（成果物を日本語で書く決まりを含む）、Governance
+- 削除した節: なし
+- テンプレートの更新状況:
+  ✅ .specify/templates/tasks-template.md — テストを「任意」から「Playwright必須」に変更
+  ✅ .specify/templates/plan-template.md — 変更不要（Constitution Checkは/speckit-plan実行時にこのファイルから作られる）
+  ✅ .specify/templates/spec-template.md — 変更不要
+  ✅ .specify/templates/checklist-template.md — 変更不要
+  ✅ .specify/templates/commands/*.md — ディレクトリが存在しないため確認対象なし
+  ✅ CLAUDE.md — 「使用する言語」の節を追加（回答・成果物を日本語で書く）
+  ✅ README.md / docs/design-renewal-2026.md — 原則への参照がないため変更不要
+- 後回しにしたTODO: なし
+-->
+
+# 豆蔵デベロッパーサイト Constitution
+
+この憲法は、豆蔵デベロッパーサイト（developer.mamezou-tech.com）のデザイン刷新を含む
+すべての開発に適用する原則を定める。「MUST」は必ず守る、「SHOULD」は守らない場合に理由を残す、を意味する。
 
 ## Core Principles
 
-### [PRINCIPLE_1_NAME]
-<!-- Example: I. Library-First -->
-[PRINCIPLE_1_DESCRIPTION]
-<!-- Example: Every feature starts as a standalone library; Libraries must be self-contained, independently testable, documented; Clear purpose required - no organizational-only libraries -->
+### I. 既存コンテンツとの互換性
 
-### [PRINCIPLE_2_NAME]
-<!-- Example: II. CLI Interface -->
-[PRINCIPLE_2_DESCRIPTION]
-<!-- Example: Every library exposes functionality via CLI; Text in/out protocol: stdin/args → stdout, errors → stderr; Support JSON + human-readable formats -->
+- 記事本文（`src/posts/`, `src/en/`, `src/zh-CN/` 配下）は、UIの変更のために書き換えてはならない（MUST NOT）。
+  新しいレイアウト・スタイルは、既存の記事をそのまま正しく表示できなければならない（MUST）。
+- 公開済みのURL、RSSフィード（`/feed/`）、タグページ、リダイレクトを壊してはならない（MUST NOT）。
+  URLを変える必要があるときは、リダイレクトを用意する（MUST）。
+- 記事のfront matterの項目を変えるときは、既存の記事がすべてビルドを通ることを確認する（MUST）。
 
-### [PRINCIPLE_3_NAME]
-<!-- Example: III. Test-First (NON-NEGOTIABLE) -->
-[PRINCIPLE_3_DESCRIPTION]
-<!-- Example: TDD mandatory: Tests written → User approved → Tests fail → Then implement; Red-Green-Refactor cycle strictly enforced -->
+**理由**: 2021年から蓄積した記事は、サイトの最大の資産である。数千本の記事を手で直すことは
+現実的でなく、外部からのリンクや検索流入も失いたくない。
 
-### [PRINCIPLE_4_NAME]
-<!-- Example: IV. Integration Testing -->
-[PRINCIPLE_4_DESCRIPTION]
-<!-- Example: Focus areas requiring integration tests: New library contract tests, Contract changes, Inter-service communication, Shared schemas -->
+### II. デザインはFigmaを正とする
 
-### [PRINCIPLE_5_NAME]
-<!-- Example: V. Observability, VI. Versioning & Breaking Changes, VII. Simplicity -->
-[PRINCIPLE_5_DESCRIPTION]
-<!-- Example: Text I/O ensures debuggability; Structured logging required; Or: MAJOR.MINOR.BUILD format; Or: Start simple, YAGNI principles -->
+- 画面のデザイン（レイアウト、色、タイポグラフィ、余白、コンポーネント）は、Figmaのデザインを正とする（MUST）。
+- デザインを実装に取り込むときは、Figma MCPを使ってFigmaから情報を取得する（SHOULD）。
+  スクリーンショットや口頭の説明だけで実装しない。
+- Figmaにない画面・状態を実装するときや、Figmaと異なる実装をするときは、デザイナーと合意し、
+  その内容をFigmaに反映するか、仕様（spec）に記録する（MUST）。
+- 色・フォントなどのデザイン上の値は、Figmaの値を `tailwind.config.js` などのデザイントークンとして
+  一か所にまとめ、個別の値を直接書かない（SHOULD）。
 
-## [SECTION_2_NAME]
-<!-- Example: Additional Constraints, Security Requirements, Performance Standards, etc. -->
+**理由**: 外部のデザイナーと協働するため、デザインの正本を一つに決めておかないと、
+実装とデザインが少しずつずれていく。
 
-[SECTION_2_CONTENT]
-<!-- Example: Technology stack requirements, compliance standards, deployment policies, etc. -->
+### III. 既存スタックでシンプルに
 
-## [SECTION_3_NAME]
-<!-- Example: Development Workflow, Review Process, Quality Gates, etc. -->
+- 実装は既存のスタック（Deno / Lume / Nunjucks / MDX / Tailwind CSS / React）の範囲で行う（MUST）。
+- 新しい依存ライブラリやフレームワークを追加するときは、必要な理由と、既存の仕組みで足りない理由を
+  仕様または計画（plan）に書く（MUST）。
+- サイトは静的サイトのまま保つ。ブラウザで動かすJavaScriptは、必要な機能のための最小限にする（SHOULD）。
+- 将来使うかもしれない機能のための抽象化や設定は作らない（YAGNI）。
 
-[SECTION_3_CONTENT]
-<!-- Example: Code review requirements, testing gates, deployment approval process, etc. -->
+**理由**: 少人数・業務時間外で保守を続けるため、覚えることと壊れる場所を増やさない。
+
+### IV. Playwrightによる自動テスト
+
+- 画面や機能を追加・変更するときは、その動作を確かめるPlaywrightのテストを追加・更新する（MUST）。
+- テストはGitHub Actionsで自動実行し、失敗している変更はマージしない（MUST）。
+- テストは、少なくとも主要なページ（トップ、記事一覧、記事詳細、タグページ）の表示と、
+  ナビゲーション・言語切り替えなど利用者が操作する機能を対象にする（MUST）。
+- テストを先に書くこと（テストファースト）は必須としない。
+
+**理由**: 記事の数と画面の種類が多く、手作業の確認だけでは見落としが出る。
+自動テストがあれば、少人数でも安心して変更を重ねられる。
+
+### V. プレビュー環境で検証してから本番へ
+
+- 本番に反映する前に、次のすべてを満たす（MUST）。
+  - `deno task build` が成功する
+  - `deno task lint` が成功する
+  - Playwrightのテストが成功する
+  - プレビュー環境で、変更した画面を目で見て確認する
+- 刷新したUIは、プレビュー環境でのテストを終えてから本番にローンチする（MUST）。
+
+**理由**: 本番サイトは社外に公開されており、表示が崩れると会社の信頼に関わる。
+
+### VI. パフォーマンスを維持する
+
+- 主要なページのLighthouseスコアとCore Web Vitals（LCP / INP / CLS）を、
+  現行サイトより悪くしてはならない（MUST NOT）。
+- 画像・フォント・JavaScriptを追加するときは、ページの読み込みへの影響を確認する（SHOULD）。
+- 悪化を避けられないときは、理由と影響を計画（plan）に書き、合意を得る（MUST）。
+
+**理由**: 技術ブログの読者は検索から訪れることが多く、表示の速さは読まれやすさと検索順位に直結する。
+
+### VII. 多言語の一貫性
+
+- 日本語・英語・中国語（簡体字）の3言語で、同じレイアウトと機能を提供する（MUST）。
+- 画面上の固定の文言（ナビゲーション、ボタンなど）は、3言語すべてを用意する（MUST）。
+- ある言語だけに機能を追加するときは、その理由を仕様に書く（MUST）。
+
+**理由**: 翻訳記事を自動生成して海外の読者にも届けており、言語によって体験が劣ってはならない。
+
+### VIII. 無理なく続けられる進め方
+
+- 活動は業務時間外の無理のない範囲で行うことを前提に、作業を小さく分ける。
+  1つのPRは1つの目的にする（SHOULD）。
+- 設計の判断とその理由は、仕様・計画・`docs/` に残し、誰でも作業を引き継げるようにする（MUST）。
+- 進捗はGitHub Projectで管理する（SHOULD）。
+
+**理由**: メンバーの入れ替わりや中断があっても、プロジェクトが止まらないようにする。
+
+## 技術上の制約 (Technical Constraints)
+
+- 言語・ランタイム: TypeScript / Deno
+- 静的サイトジェネレーター: Lume（設定の起点は `_config.ts`）
+- テンプレート: Nunjucks（`.njk`）、MDX
+- スタイル: Tailwind CSS + PostCSS（`.pcss`）
+- UIコンポーネント: React（`.tsx`、Lumeのjsxプラグインでビルド）
+- テスト: Playwright（GitHub Actionsで実行）
+- デザイン: Figma（Figma MCP経由で取り込む）
+- ホスティング・デプロイ: Netlify（`build-netlify.sh` 経由で `deno task build`）
+- CI: GitHub Actions
+- `deno fmt` の対象外（`src/pages`, `src/posts`, `src/css`, `src/events`, `src/img`）は自動整形しない。
+
+## 開発の進め方 (Development Workflow)
+
+- 機能はGitHub Spec Kitの流れで進める: `/speckit-specify` → （必要なら `/speckit-clarify`）→
+  `/speckit-plan` → `/speckit-tasks` → （必要なら `/speckit-analyze`）→ `/speckit-implement`。
+- 計画（plan）の「Constitution Check」では、この憲法の各原則への適合を確認する。
+  違反がある場合は「Complexity Tracking」に理由と、より単純な案を採らなかった理由を書く。
+- 変更はPRでレビューを受けてからマージする。レビューでは、原則I〜VIIIへの適合を確認する。
+- spec・plan・tasks・checklistなどの成果物と `docs/` のドキュメントは日本語で書く（MUST）。
+  コードの識別子、コマンド、ファイルパス、テンプレートの見出しなど、英語である必要があるものは英語のままでよい。
+- 記事投稿のルールは社内ScrapBoxの「豆蔵デベロッパーサイト」ページに従う（この憲法では定めない）。
 
 ## Governance
-<!-- Example: Constitution supersedes all other practices; Amendments require documentation, approval, migration plan -->
 
-[GOVERNANCE_RULES]
-<!-- Example: All PRs/reviews must verify compliance; Complexity must be justified; Use [GUIDANCE_FILE] for runtime development guidance -->
+- この憲法は、ほかの開発上の慣習やドキュメントより優先する。
+  矛盾が見つかった場合は、憲法かそのドキュメントのどちらかを直す。
+- 改定は、変更内容と理由を書いたPRで提案し、デベロッパーサイトサークルのメンバーの合意を得てマージする。
+  改定時は、ファイル先頭のSync Impact Reportを更新し、`.specify/templates/` の関連テンプレートも合わせて直す。
+- バージョンはセマンティックバージョニングに従う。
+  - MAJOR: 原則の削除、または互換性のない再定義
+  - MINOR: 原則・節の追加、または内容の大きな拡充
+  - PATCH: 意味を変えない表現の修正・誤字の修正
+- すべてのPRとレビューで、この憲法への適合を確認する。日々の開発の手引きは `CLAUDE.md` を参照する。
 
-**Version**: [CONSTITUTION_VERSION] | **Ratified**: [RATIFICATION_DATE] | **Last Amended**: [LAST_AMENDED_DATE]
-<!-- Example: Version: 2.1.1 | Ratified: 2025-06-13 | Last Amended: 2025-07-16 -->
+**Version**: 1.0.0 | **Ratified**: 2026-12-21 | **Last Amended**: 2026-12-21

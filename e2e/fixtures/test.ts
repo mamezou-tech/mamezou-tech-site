@@ -5,7 +5,7 @@
  * 次の確認が、すべてのテストに自動で当たる（specs/001-playwright-test-env/data-model.md「ページ表示の基準」）。
  *
  * - テスト対象のサイト（baseURL）以外への通信は遮断する（外部サービスの状態で結果が変わらないように）
- * - テスト対象以外のサイトへのページ移動は失敗にする
+ * - テスト対象以外のサイトへのページ移動は失敗にする（転送されて移った場合も含む）
  * - ページの文書の最終の応答が 200（または 304）でなければ失敗にする
  * - 処理されない JavaScript のエラーが起きたら失敗にする
  * - サイト内の CSS・スクリプト・画像・フォントの読み込みに失敗したら失敗にする（fetch・xhr は対象外）
@@ -61,6 +61,21 @@ export const test = base.extend<{ siteGuard: SiteGuard }>({
           problems.push(`テスト対象以外のサイトへのページ移動: ${url}`);
         }
         return route.abort("blockedbyclient");
+      });
+
+      // page.route は転送の最初の URL でしか呼ばれないため、転送先は別に確かめる
+      page.on("request", (request) => {
+        const from = request.redirectedFrom();
+        if (!from || isSameOrigin(request.url())) return;
+        problems.push(`テスト対象以外のサイトへの転送: ${from.url()} → ${request.url()}`);
+      });
+
+      // ページが移った先が、テスト対象以外のサイトでないこと（転送やスクリプトによる移動を含む）
+      page.on("framenavigated", (frame) => {
+        if (frame !== page.mainFrame()) return;
+        const url = frame.url();
+        if (!/^https?:/.test(url) || isSameOrigin(url)) return;
+        problems.push(`テスト対象以外のサイトへのページ移動: ${url}`);
       });
 
       page.on("pageerror", (error) => {

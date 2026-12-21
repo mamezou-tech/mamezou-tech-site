@@ -139,9 +139,11 @@ plan を作る前に、現行サイトとリポジトリを調べて決めたこ
 - **既存のワークフローが作る PR との関係**（plan の agy レビュー1回目 #1）:
   - 確認した事実: `generate-gpt-column.yml`・`generate-weekly-ranking.yml`・`translate-articles.yml` は
     `peter-evans/create-pull-request` を標準のトークンで使い、作成者 `github-actions` の PR を `main` に出している
-    （直近では #2797〜#2802）。GitHub の仕様で、標準のトークンで作られた PR では `pull_request` のワークフローが動かない
+    （直近では #2797〜#2802）。GitHub の仕様で、標準のトークンで作られた PR の `pull_request` のワークフローは「承認待ち」の状態で作られ、
+    書き込み権限のある人が「Approve workflows to run」を押すまで動かない（PR の豆香のレビューで指摘を受け、
+    公式ドキュメント https://docs.github.com/en/actions/concepts/security/github_token で確かめて訂正）
   - そのため `main` の必須チェックは、これらのワークフローの PR を作るトークンを GitHub App などに替える別の機能が
-    終わってから有効にする（spec FR-006、Assumptions）。この機能では既存のワークフローを変えない（FR-014）
+    終わってから有効にする（spec FR-006、Assumptions）。今のまま必須にすると、自動の PR のたびに手で承認する必要があるため。この機能では既存のワークフローを変えない（FR-014）
 - **Alternatives considered**: Netlify のプレビューのデプロイを待ってテストする。FR-017 の手元での `BASE_URL` 指定の実行で足り、
   待ち合わせの仕組みが要るため見送り
 

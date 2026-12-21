@@ -36,6 +36,7 @@ test.describe("RSS フィード", () => {
     expect(result.parseError, "XML の解析エラー").toBeNull();
     expect(result.entries, "記事の数").toBeGreaterThan(0);
     const original = await request.get(fixedPages.feed, { maxRedirects: 0 });
+    expect(original.status(), `${fixedPages.feed} の応答`).toBe(200);
     expect(await rewritten.text()).toBe(await original.text());
   });
 });

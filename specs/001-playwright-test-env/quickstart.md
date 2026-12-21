@@ -68,7 +68,7 @@ $env:BASE_URL="https://developer.mamezou-tech.com"; deno task e2e:test
 ## 確認6: プルリクエストでの自動実行（User Story 2、SC-002）
 
 1. テストが成功する変更で、`feature/renew-desgin-2026` に向けた PR を作る
-2. テストが失敗する変更（例: 固定ページのタグ名を存在しないものに変える）で、もう1つ PR を作る
+2. テストが失敗する変更（例: `e2e/data/fixed-pages.ts` のトップのパスを存在しないものに変える）で、もう1つ PR を作る
 
 **期待する結果**:
 

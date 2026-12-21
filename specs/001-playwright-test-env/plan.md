@@ -72,6 +72,7 @@ constitution v1.2.0 に対する確認。
 - 既存の3つのワークフローが PR を作るときのトークンを GitHub App などに替える（`main` を必須チェックにする前提。管理者の作業を含む）
 - コードの lint（`deno lint`）の導入（constitution v1.2.0 の TODO）
 - `/en/blogs/2024/12/02/RLogin_introduction/` の言語切り替えが出ない不具合の修正
+- （必要なら）刷新を `main` に出すときに、公開済みのサイトへ CI から実行する手動実行（`workflow_dispatch`）を加える
 
 ## Project Structure
 

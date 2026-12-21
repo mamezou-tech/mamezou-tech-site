@@ -21,12 +21,22 @@ async function openMenu(page: Page) {
   return menu;
 }
 
-/** メニューにあるサイト内リンクのパスを集める（サイトの外へのリンクは除く） */
+/** 本番のサイトのホスト。テスト対象がほかのとき、ここを指すリンクは「自サイトの絶対 URL の誤り」とみなす */
+const PRODUCTION_HOST = "developer.mamezou-tech.com";
+
+/**
+ * メニューにあるサイト内リンクのパスを集める。
+ * サイトの外へのリンク（意図した外部リンク）は除く。ただし、テスト対象ではない本番のサイトを指すリンクは、
+ * サイト内リンクを誤って本番の絶対 URL にしたものとして失敗にする（プレビューや手元で本番へ移ってしまうため）。
+ */
 async function collectSiteLinks(page: Page) {
   const menu = await openMenu(page);
   const origin = new URL(page.url()).origin;
-  const hrefs = await menu.locator("a[href]").evaluateAll((links) => links.map((a) => (a as HTMLAnchorElement).href));
-  return hrefs.filter((href) => new URL(href).origin === origin).map((href) => new URL(href).pathname);
+  const urls = (await menu.locator("a[href]").evaluateAll((links) => links.map((a) => (a as HTMLAnchorElement).href)))
+    .map((href) => new URL(href));
+  const toProduction = urls.filter((url) => url.origin !== origin && url.hostname === PRODUCTION_HOST);
+  expect(toProduction.map((url) => url.href), "テスト対象ではない本番のサイトを指すリンク").toEqual([]);
+  return urls.filter((url) => url.origin === origin).map((url) => url.pathname);
 }
 
 test.describe("ナビゲーション", () => {

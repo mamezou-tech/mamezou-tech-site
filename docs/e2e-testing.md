@@ -9,14 +9,14 @@
 |----------|--------------|
 | `e2e/tests/pages.spec.ts` | トップ、記事一覧（`/blogs/`、`/articles/`）、タグページ、記事詳細（日本語・英語・中国語・翻訳がない記事）が表示される |
 | `e2e/tests/lang-switch.spec.ts` | 記事詳細の言語切り替えで、ほかの言語の同じ記事へ移動できる |
-| `e2e/tests/navigation.spec.ts` | ナビゲーションのメニューにサイト内リンクがあり、その先が表示される |
-| `e2e/tests/feed.spec.ts` | RSS フィード（`/feed/feed.xml`）が XML として読め、記事がある。公開済みのサイトでは `/feed/` も確かめる |
+| `e2e/tests/navigation.spec.ts` | ナビゲーションのメニューにサイト内リンクがあり、その先が表示される。テスト対象ではない本番のサイト（`developer.mamezou-tech.com`）を指すリンクがあれば失敗にする |
+| `e2e/tests/feed.spec.ts` | RSS フィード（`/feed/feed.xml`）が転送されずに返り、XML として読め、記事がある。公開済みのサイトでは `/feed/` も確かめる |
 
 すべてのテストは、パソコン（`desktop`、1280×800）とスマートフォン（`mobile`、Pixel 7）の2つの画面幅で、Chromium で実行する。
 
 さらに、共通フィクスチャ（`e2e/fixtures/test.ts`）が、どのテストにも次の確認を自動で当てる。
 
-- ページの応答が 200 であること（転送を経た最終の応答）
+- ページの応答が 200 であること（転送を経た最終の応答。同じテストで同じページを開き直したときの 304 も正常とする）
 - 処理されない JavaScript のエラーが起きないこと
 - サイト内の CSS・スクリプト・画像・フォントの読み込みが失敗しないこと（fetch・xhr は対象外）
 - テスト対象以外のサイトへページ移動しないこと
@@ -74,7 +74,7 @@ $env:BASE_URL="https://developer.mamezou-tech.com"; deno task e2e:test
 
 1. `e2e/tests/` に `<名前>.spec.ts` を作る（既存のファイルに足してもよい）
 2. `@playwright/test` ではなく、共通フィクスチャから `test` と `expect` を読み込む。共通の確認が自動で当たる
-3. ページは `gotoOk(page, パス)` で開く（応答が 200 であることも確かめる）
+3. ページは `gotoOk(page, パス)` で開く（応答が 200（または 304）であることも確かめる）
 4. 中身の確認には、用意してある関数か Playwright の `expect` を使う
 
 ```ts
@@ -88,7 +88,7 @@ test("イベントのページが表示される", async ({ page }) => {
 
 | 関数 | 確かめること |
 |------|--------------|
-| `gotoOk(page, path)` | ページを開き、最終の応答が 200 |
+| `gotoOk(page, path)` | ページを開き、最終の応答が 200（または 304） |
 | `expectHeading(page)` | 見出し（`h1`）が表示されている |
 | `expectPostList(page)` | 記事の一覧（`.post-list__item`）が1件以上ある |
 | `expectArticle(page)` | 記事の見出しと本文（`.post__content`）が表示されている |

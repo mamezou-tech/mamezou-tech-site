@@ -18,7 +18,8 @@ async function inspectFeed(page: Page, xml: string) {
 
 test.describe("RSS フィード", () => {
   test(`${fixedPages.feed} が XML として読め、記事が1件以上ある`, async ({ page, request }) => {
-    const response = await request.get(fixedPages.feed);
+    // 転送をたどると、テスト対象以外（本番など）のフィードを取ってきて成功してしまうため、転送はたどらない
+    const response = await request.get(fixedPages.feed, { maxRedirects: 0 });
     expect(response.status(), `${fixedPages.feed} の応答`).toBe(200);
     const result = await inspectFeed(page, await response.text());
     expect(result.parseError, "XML の解析エラー").toBeNull();
@@ -28,12 +29,13 @@ test.describe("RSS フィード", () => {
   test(`${fixedPages.feedRewriteFrom} が ${fixedPages.feed} と同じ XML を返す（Netlify のリライト）`, async ({ page, request }) => {
     // Netlify の機能なので、公開済みのサイト（BASE_URL）に対して実行するときだけ確かめる
     test.skip(!process.env.BASE_URL?.trim(), "BASE_URL を指定したときだけ確かめる（手元のビルド結果では再現できない）");
-    const rewritten = await request.get(fixedPages.feedRewriteFrom);
+    // リライト（転送ではない）なので、転送をたどらずに 200 が返ること
+    const rewritten = await request.get(fixedPages.feedRewriteFrom, { maxRedirects: 0 });
     expect(rewritten.status(), `${fixedPages.feedRewriteFrom} の応答`).toBe(200);
     const result = await inspectFeed(page, await rewritten.text());
     expect(result.parseError, "XML の解析エラー").toBeNull();
     expect(result.entries, "記事の数").toBeGreaterThan(0);
-    const original = await request.get(fixedPages.feed);
+    const original = await request.get(fixedPages.feed, { maxRedirects: 0 });
     expect(await rewritten.text()).toBe(await original.text());
   });
 });

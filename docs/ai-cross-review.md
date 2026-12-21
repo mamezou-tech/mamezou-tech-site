@@ -43,7 +43,8 @@ agy の権限を広げる設定（`--dangerously-skip-permissions` など）は�
 
 ```sh
 FEATURE=specs/<feature>          # 例: specs/001-playwright-test-env
-TARGETS="$FEATURE/spec.md"       # レビュー対象（タイミングごとに差し替える）
+TARGETS=("$FEATURE/spec.md")     # レビュー対象（タイミングごとに差し替える。配列で並べる）
+REFS=()                          # 参考に渡すファイル（例: plan の後は ("$FEATURE/spec.md")）
 RECORD=$FEATURE/reviews/01-spec.md
 PROMPT=$(mktemp)
 
@@ -67,7 +68,8 @@ PROMPT=$(mktemp)
 - 「見送り」とした指摘は、新しい理由がない限り挙げ直さない
 - それ以外は、新しい指摘だけを挙げる
 EOF
-  for f in $TARGETS; do echo; echo "===== レビュー対象: $f ====="; cat "$f"; done
+  for f in "${TARGETS[@]}"; do echo; echo "===== レビュー対象: $f ====="; cat "$f"; done
+  for f in "${REFS[@]}"; do echo; echo "===== 参考: $f ====="; cat "$f"; done
   echo; echo "===== 判断基準: constitution.md ====="; cat .specify/memory/constitution.md
   echo; echo "===== 判断基準: CLAUDE.md ====="; cat CLAUDE.md
   # 2回目以降だけ: これまでのレビュー記録
@@ -77,7 +79,10 @@ EOF
 agy --mode plan --print-timeout 600s -p "$(cat "$PROMPT")"
 ```
 
-- plan の後は、`TARGETS` に plan で作られたファイルをすべて並べる（`contracts/` の中のファイルも含める）
+- 変数は配列で書く。`"${TARGETS[@]}"` の形なら bash でも zsh でも1ファイルずつ展開される
+  （`TARGETS="a b"` のような文字列にすると、zsh では分割されず、対象がプロンプトに入らない）
+- plan の後は、`TARGETS` に plan で作られたファイルをすべて並べ（`contracts/` の中のファイルも含める）、
+  `REFS` に `spec.md` を入れる。tasks の後は、`REFS` に `spec.md` と `plan.md` を入れる
 - implement の後は、`TARGETS` の代わりに `git diff <ベースブランチ>...HEAD` の出力を貼り付け、
   観点に「バグ」「テストの不足」を加える。差分が大きくプロンプトに入りきらない場合は、
   関連するまとまりごとに分けてレビューしてもらう

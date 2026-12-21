@@ -44,7 +44,7 @@ Netlifyの本番ビルドは `build-netlify.sh` 経由で `deno task build` を�
 
 ## agy による相互レビュー
 
-Spec Kit の各段階（specify・plan・tasks・implement）が終わったら、成果物を agy にレビューしてもらう。手順と記録の書き方は `docs/ai-cross-review.md` を参照。指摘への対応は提案にとどめ、採用するか見送るかはユーザーに決めてもらう。
+Spec Kit の各段階（specify・plan・tasks・implement）が終わったら、成果物を agy にレビューしてもらう。指摘に対応したらもう一度レビューしてもらい、重要度「高」「中」の新しい指摘がなくなるまで繰り返す（最大3回）。手順・対応を決める人・記録の書き方は `docs/ai-cross-review.md` を参照。
 
 ## 進行中プロジェクト
 

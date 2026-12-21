@@ -4,13 +4,14 @@
  * テストでは `@playwright/test` ではなく、このファイルの `test` と `expect` を使う。
  * 次の確認が、すべてのテストに自動で当たる（specs/001-playwright-test-env/data-model.md「ページ表示の基準」）。
  *
- * - テスト対象のサイト（baseURL）以外への通信は遮断する（外部サービスの状態で結果が変わらないように）
- * - テスト対象以外のサイトへのページ移動は失敗にする（転送されて移った場合も含む）
+ * - テスト対象のサイト（baseURL）以外への通信は遮断する（外部サービスの状態で結果が変わらないように）。
+ *   サイト内の URL がテスト対象の外へ転送する場合も、転送先へ送る前に止める
+ * - テスト対象以外のサイトへのページ移動は失敗にする（転送されて移る場合も含む）。画像などの資源は止めるだけで失敗にしない
  * - ページの文書の最終の応答が 200（または 304）でなければ失敗にする
  * - 処理されない JavaScript のエラーが起きたら失敗にする
  * - サイト内の CSS・スクリプト・画像・フォントの読み込みに失敗したら失敗にする（fetch・xhr は対象外）
  */
-import { expect, type Page, test as base } from "@playwright/test";
+import { type APIResponse, expect, type Page, type Request, type Route, test as base } from "@playwright/test";
 
 /**
  * 外部への通信を遮断すると読み込まれなくなる外部ライブラリのうち、ページ内のスクリプトから呼ばれるもの。
@@ -27,6 +28,9 @@ const externalLibraryStubs = `
     destroy() {}
   };
 `;
+
+/** 転送をたどる段数の上限（これを超える転送は、テスト対象の外へ出るものとして止める） */
+const MAX_REDIRECT_HOPS = 10;
 
 /** 読み込みの失敗を確かめる資源の種類 */
 const checkedResourceTypes = new Set(["stylesheet", "script", "image", "font"]);
@@ -52,25 +56,58 @@ export const test = base.extend<{ siteGuard: SiteGuard }>({
 
       await page.addInitScript(externalLibraryStubs);
 
-      // テスト対象以外への通信を遮断する。ページ移動なら問題として記録する
+      // わざと止めた通信（読み込みの失敗としては数えない）
+      const blocked = new Set<Request>();
+      const block = (route: Route) => {
+        blocked.add(route.request());
+        return route.abort("blockedbyclient");
+      };
+
+      /**
+       * 転送の応答なら、転送先を1段ずつ確かめ、テスト対象の外へ出る最初の URL を返す（出なければ null）。
+       * page.route は転送先では呼ばれないため、ブラウザーに転送を返す前に、ここで全段を確かめておく。
+       */
+      const findExternalRedirect = async (route: Route, first: APIResponse, firstUrl: string) => {
+        let response = first;
+        let current = firstUrl;
+        for (let hop = 0; hop < MAX_REDIRECT_HOPS; hop++) {
+          const status = response.status();
+          const location = response.headers()["location"];
+          if (status < 300 || status >= 400 || status === 304 || !location) return null;
+          const next = new URL(location, current).href;
+          if (!isSameOrigin(next)) return next;
+          response = await route.fetch({ url: next, maxRedirects: 0 });
+          current = next;
+        }
+        return `${current}（転送が ${MAX_REDIRECT_HOPS} 段を超えた）`;
+      };
+
+      // テスト対象以外への通信を遮断する（転送先も含む）。ページ移動なら問題として記録する
       await page.route("**/*", async (route) => {
         const request = route.request();
         const url = request.url();
-        if (isSameOrigin(url)) return route.continue();
-        if (request.isNavigationRequest() && request.frame() === page.mainFrame()) {
-          problems.push(`テスト対象以外のサイトへのページ移動: ${url}`);
+        const isPageNavigation = request.isNavigationRequest() && request.frame() === page.mainFrame();
+        if (!isSameOrigin(url)) {
+          if (isPageNavigation) problems.push(`テスト対象以外のサイトへのページ移動: ${url}`);
+          return block(route);
         }
-        return route.abort("blockedbyclient");
+        // 転送をたどらずに自分で取りに行き、転送先がテスト対象の外でないことを確かめてからブラウザーに返す
+        let response: APIResponse;
+        try {
+          response = await route.fetch({ maxRedirects: 0 });
+          const external = await findExternalRedirect(route, response, url);
+          if (external) {
+            if (isPageNavigation) problems.push(`テスト対象以外のサイトへの転送: ${url} → ${external}`);
+            return block(route);
+          }
+        } catch {
+          // テストの終わりにページが閉じられたときなど
+          return route.abort().catch(() => {});
+        }
+        return route.fulfill({ response });
       });
 
-      // page.route は転送の最初の URL でしか呼ばれないため、転送先は別に確かめる
-      page.on("request", (request) => {
-        const from = request.redirectedFrom();
-        if (!from || isSameOrigin(request.url())) return;
-        problems.push(`テスト対象以外のサイトへの転送: ${from.url()} → ${request.url()}`);
-      });
-
-      // ページが移った先が、テスト対象以外のサイトでないこと（転送やスクリプトによる移動を含む）
+      // ページが移った先が、テスト対象以外のサイトでないこと（スクリプトによる移動などの念のため）
       page.on("framenavigated", (frame) => {
         if (frame !== page.mainFrame()) return;
         const url = frame.url();
@@ -99,6 +136,7 @@ export const test = base.extend<{ siteGuard: SiteGuard }>({
       });
 
       page.on("requestfailed", (request) => {
+        if (blocked.has(request)) return;
         const url = request.url();
         if (!isSameOrigin(url) || !checkedResourceTypes.has(request.resourceType())) return;
         const errorText = request.failure()?.errorText ?? "";

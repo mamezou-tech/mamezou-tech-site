@@ -40,6 +40,8 @@ export default defineConfig({
     baseURL: externalBaseUrl ?? `http://127.0.0.1:${port}`,
     screenshot: "only-on-failure",
     trace: "retain-on-failure",
+    // Service Worker が横取りした通信は route で止められないため、使えなくする（FR-012）
+    serviceWorkers: "block",
   },
   projects: [
     {

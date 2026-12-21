@@ -53,4 +53,5 @@ Spec Kit の各段階（specify・plan・tasks・implement）が終わったら�
 <!-- SPECKIT START -->
 For additional context about technologies to be used, project structure,
 shell commands, and other important information, read the current plan
+at `specs/001-playwright-test-env/plan.md`
 <!-- SPECKIT END -->

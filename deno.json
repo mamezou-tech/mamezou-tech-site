@@ -12,7 +12,9 @@
     "build": "deno task lume",
     "serve": "LUME_LOGS=info deno task lume --serve --port=8080",
     "serve:debug": "MZ_DEBUG=1 deno task serve",
-    "lint": "deno run --unstable-fs --allow-all --lock deno-lint.lock lint.ts"
+    "lint": "deno run --unstable-fs --allow-all --lock deno-lint.lock lint.ts",
+    "e2e": "deno task build && cd e2e && npx --no-install playwright test",
+    "e2e:test": "cd e2e && npx --no-install playwright test"
   },
   "imports": {
     "lume/": "https://deno.land/x/lume@v2.5.0/",

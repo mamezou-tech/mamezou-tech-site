@@ -42,3 +42,8 @@ articles.jsonl
 
 # Spec Kit: 作業中の機能を指す手元の状態（/speckit-specify が上書きする）
 .specify/feature.json
+
+# Playwright のテスト結果（e2e/）
+e2e/test-results/
+e2e/playwright-report/
+e2e/results.json

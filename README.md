@@ -7,3 +7,7 @@ See [豆蔵デベロッパーサイト](https://developer.mamezou-tech.com/)
 ## 記事投稿方法(豆蔵社員向け)
 
 社内ScrapBoxの「豆蔵デベロッパーサイト」ページを参照してください。
+
+## 自動テスト
+
+サイトの主要な画面と機能を Playwright で自動テストしています。実行方法とテストの追加方法は [docs/e2e-testing.md](docs/e2e-testing.md) を参照してください。

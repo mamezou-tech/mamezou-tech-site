@@ -27,9 +27,9 @@ quickstart.md の手順でテストを実際に動かして確かめる。テス
 
 **Purpose**: `e2e/` の土台と、コマンドの入り口を用意する
 
-- [ ] T001 `e2e/package.json` を作る（`private: true`、`engines.node: ">=22"`、devDependencies に `@playwright/test` を `1.66.1` で固定、scripts に `test: "playwright test"`）。`e2e/` で `npm install` を実行して `e2e/package-lock.json` を作り、`npx playwright install chromium` で Chromium を準備する（research R1）
-- [ ] T002 [P] `.gitignore` に `e2e/test-results/`、`e2e/playwright-report/`、`e2e/results.json` を追加する（`node_modules` は既存の指定で除外済み）
-- [ ] T003 [P] `deno.json` の `tasks` に `"e2e": "deno task build && cd e2e && npx playwright test"` と `"e2e:test": "cd e2e && npx playwright test"` を追加する。ほかの設定（`fmt`、`imports`、`lock` など）は変えない（research R12、contracts/commands.md）
+- [X] T001 `e2e/package.json` を作る（`private: true`、`engines.node: ">=22"`、devDependencies に `@playwright/test` を `1.66.1` で固定、scripts に `test: "playwright test"`）。`e2e/` で `npm install` を実行して `e2e/package-lock.json` を作り、`npx playwright install chromium` で Chromium を準備する（research R1）
+- [X] T002 [P] `.gitignore` に `e2e/test-results/`、`e2e/playwright-report/`、`e2e/results.json` を追加する（`node_modules` は既存の指定で除外済み）
+- [X] T003 [P] `deno.json` の `tasks` に `"e2e": "deno task build && cd e2e && npx --no-install playwright test"` と `"e2e:test": "cd e2e && npx --no-install playwright test"` を追加する。ほかの設定（`fmt`、`imports`、`lock` など）は変えない（research R12、contracts/commands.md）
 
 ---
 
@@ -39,7 +39,7 @@ quickstart.md の手順でテストを実際に動かして確かめる。テス
 
 **⚠️ CRITICAL**: この段階が終わるまで、ユーザーストーリーの作業は始めない
 
-- [ ] T004 `e2e/playwright.config.ts` を作る
+- [X] T004 `e2e/playwright.config.ts` を作る
   - `testDir: "./tests"`、プロジェクト `desktop`（Chromium、1280×800）と `mobile`（`devices["Pixel 7"]`）（research R8）
   - `BASE_URL` は前後の空白を除いて空でないときだけ有効とみなす。有効なら末尾の `/` を取り除いて `use.baseURL` にし、`webServer` を設定しない。なければ `http://127.0.0.1:${E2E_PORT ?? 4173}` を使い、
     `webServer` で `deno run --no-lock --allow-net --allow-read jsr:@std/http@1.1.4/file-server ../public --host 127.0.0.1 --port <port>` を起動する
@@ -48,8 +48,8 @@ quickstart.md の手順でテストを実際に動かして確かめる。テス
     `public/` の中の個別のファイル（`index.html` など）は確かめない（消したときはテストが失敗して記録が残るようにするため）
   - `retries: process.env.CI ? 1 : 0`、`use.screenshot: "only-on-failure"`、`use.trace: "retain-on-failure"`（research R10）
   - レポーター: `list`、`html`（`open: "never"`、出力 `playwright-report`）、`json`（出力 `results.json`）。CI ではさらに `github`
-- [ ] T005 [P] `e2e/data/fixed-pages.ts` に固定ページの定義を書く（`top`、`lists`、`tag`、`translatedArticle.ja/en/zh`、`untranslatedArticle`、`feed`、`feedRewriteFrom`）。値は research R5、決まりは data-model.md の「固定ページの定義」に従う
-- [ ] T006 `e2e/fixtures/test.ts` に共通フィクスチャを作る（`@playwright/test` の `test` を拡張して `test` と `expect` を再エクスポート）（research R6・R7、data-model.md「ページ表示の基準」）
+- [X] T005 [P] `e2e/data/fixed-pages.ts` に固定ページの定義を書く（`top`、`lists`、`tag`、`translatedArticle.ja/en/zh`、`untranslatedArticle`、`feed`、`feedRewriteFrom`）。値は research R5、決まりは data-model.md の「固定ページの定義」に従う
+- [X] T006 `e2e/fixtures/test.ts` に共通フィクスチャを作る（`@playwright/test` の `test` を拡張して `test` と `expect` を再エクスポート）（research R6・R7、data-model.md「ページ表示の基準」）
   - `baseURL` と異なるオリジンへのリクエストをすべて遮断する。遮断したもののうちページ移動（メインフレームのナビゲーション）は「外部へのページ移動」として記録する（FR-012、FR-019）
   - ページの読み込み前に、`window.algoliasearchNetlify` と `window.ClipboardJS` を何もしないスタブとして定義する（スタブの一覧は1か所の配列にまとめ、理由をコメントに書く）
   - `pageerror`、同じオリジンの stylesheet・script・image・font の応答 400 以上と `requestfailed` を記録する（fetch・xhr は対象外）
@@ -67,9 +67,9 @@ quickstart.md の手順でテストを実際に動かして確かめる。テス
 
 **Independent Test**: quickstart.md の確認1〜3（`deno task e2e` で成功、`deno task e2e:test` で再実行、壊したときに失敗と記録が残る）
 
-- [ ] T007 [US1] `e2e/tests/pages.spec.ts` に、最初のテストとしてトップページ（`fixedPages.top`）の表示のテストを書く（`gotoOk` と、見出し・記事の一覧が表示されることの確認）
-- [ ] T008 [US1] quickstart.md の確認1・2を行う: `deno task e2e` と `deno task e2e:test` が `desktop`・`mobile` の両方で成功し、件数が表示されること。`deno task e2e:test tests/pages.spec.ts` のように引数が Playwright に渡ること
-- [ ] T009 [US1] quickstart.md の確認3を行う: `public/index.html` を消して失敗と理由の表示、`e2e/test-results/` のスクリーンショット・トレース、`npx playwright show-report` を確かめる。あわせて、`public/` のフォルダがないときの案内（T004）と、ポート 4173 を別のプロセスが使っているときに理由を示して止まることを確かめる。さらに、一時的なテストで外部の URL（例: `https://example.com/`）へページ移動させ、「外部へのページ移動」として失敗することを確かめてから、その一時的なテストを消す（FR-019）。確認のあと `deno task build` で `public/` を作り直す
+- [X] T007 [US1] `e2e/tests/pages.spec.ts` に、最初のテストとしてトップページ（`fixedPages.top`）の表示のテストを書く（`gotoOk` と、見出し・記事の一覧が表示されることの確認）
+- [X] T008 [US1] quickstart.md の確認1・2を行う: `deno task e2e` と `deno task e2e:test` が `desktop`・`mobile` の両方で成功し、件数が表示されること。`deno task e2e:test tests/pages.spec.ts` のように引数が Playwright に渡ること
+- [X] T009 [US1] quickstart.md の確認3を行う: `public/index.html` を消して失敗と理由の表示、`e2e/test-results/` のスクリーンショット・トレース、`npx playwright show-report` を確かめる。あわせて、`public/` のフォルダがないときの案内（T004）と、ポート 4173 を別のプロセスが使っているときに理由を示して止まることを確かめる。さらに、一時的なテストで外部の URL（例: `https://example.com/`）へページ移動させ、「外部へのページ移動」として失敗することを確かめてから、その一時的なテストを消す（FR-019）。確認のあと `deno task build` で `public/` を作り直す
 
 **Checkpoint**: 手元でテストを動かし、失敗を調べられる（MVP）
 
@@ -81,8 +81,8 @@ quickstart.md の手順でテストを実際に動かして確かめる。テス
 
 **Independent Test**: quickstart.md の確認6（成功する PR と失敗する PR で、チェック・要約・アーティファクトを確かめる）
 
-- [ ] T010 [P] [US2] `e2e/scripts/summary.mjs` を作る（Node.js の標準機能だけで書く）。`e2e/results.json` を読み、成功・失敗・不安定（flaky）・スキップの件数と、失敗・不安定なテストの名前を Markdown で `$GITHUB_STEP_SUMMARY` に追記する。`results.json` がないときは「テストを実行していない（ビルドの失敗など）」と書く（contracts/ci-workflow.md）
-- [ ] T011 [US2] `.github/workflows/e2e.yml` を作る（contracts/ci-workflow.md、research R9）
+- [X] T010 [P] [US2] `e2e/scripts/summary.mjs` を作る（Node.js の標準機能だけで書く）。`e2e/results.json` を読み、成功・失敗・不安定（flaky）・スキップの件数と、失敗・不安定なテストの名前を Markdown で `$GITHUB_STEP_SUMMARY` に追記する。`results.json` がないときは「テストを実行していない（ビルドの失敗など）」と書く（contracts/ci-workflow.md）
+- [X] T011 [US2] `.github/workflows/e2e.yml` を作る（contracts/ci-workflow.md、research R9）
   - `on`: `pull_request`（branches: `main`、`feature/renew-desgin-2026`、types: opened・synchronize・reopened、パスの絞り込みなし）。`workflow_dispatch` は作らない
   - `concurrency`: `e2e-pr-${{ github.event.pull_request.number }}`（`cancel-in-progress: true`）
   - ジョブ名 `e2e`、`runs-on: ubuntu-latest`、`timeout-minutes: 20`、`permissions: contents: read`
@@ -99,11 +99,11 @@ quickstart.md の手順でテストを実際に動かして確かめる。テス
 
 **Independent Test**: quickstart.md の確認1・3・4（すべて成功、壊すと失敗、10 回続けて同じ結果）
 
-- [ ] T013 [P] [US3] `e2e/tests/pages.spec.ts` に残りの固定ページの表示のテストを加える: 記事一覧 `/blogs/`・`/articles/`（記事の一覧がある）、タグ `/tags/aws/`（記事の一覧がある）、記事詳細 ja・en・zh・翻訳がない記事（見出しと本文がある）。合計 8 件（FR-008）
-- [ ] T014 [P] [US3] `e2e/tests/lang-switch.spec.ts` を作る: 3言語の記事の各ページから、ほかの2言語へのリンク（`.lang-switch__link-ja/en/zh`）で移動し、移動先が `fixedPages.translatedArticle` の対応する URL で、見出しと本文が表示されること（6通り。応答が 200 かは共通フィクスチャが確かめる）。翻訳がない記事では、言語切り替えのリンクがあればその先がすべて表示されること（FR-009）
-- [ ] T015 [P] [US3] `e2e/tests/navigation.spec.ts` を作る: 3言語の記事ページのそれぞれで、ナビゲーションのメニュー（`.tdbc-sitenav .menu`）にサイト内リンクがあること（`mobile` では `label[for="menu-toggle"]` を押してメニューを開く）。集めたサイト内リンクの重複を除き、それぞれ `gotoOk` で開いて、主要な見出しか本文が表示されること（FR-008 の基準）。サイトの外へのリンクは対象外（FR-010）
-- [ ] T016 [P] [US3] `e2e/tests/feed.spec.ts` を作る: `/feed/feed.xml` が 200 で、XML として読み取れ（ページの `DOMParser` などで解析エラーがない）、記事（`item` または `entry`）が1件以上あること（FR-010）。`/feed/` のテストは `BASE_URL` があるときだけ実行し、200 で `/feed/feed.xml` と同じ XML（記事1件以上）を返すこと（`BASE_URL` がなければ `test.skip`、FR-017・research R11）
-- [ ] T017 [US3] quickstart.md の確認1・3・4を行う: すべて成功すること（SC-003）、ページを消す・本文を空にする・`public/css/style.css` を消すとそれぞれ失敗すること（SC-004）、1回のビルドに対して `deno task e2e:test` を 10 回続けて同じ結果になること（SC-005）。不安定なテストがあれば直す
+- [X] T013 [P] [US3] `e2e/tests/pages.spec.ts` に残りの固定ページの表示のテストを加える: 記事一覧 `/blogs/`・`/articles/`（記事の一覧がある）、タグ `/tags/aws/`（記事の一覧がある）、記事詳細 ja・en・zh・翻訳がない記事（見出しと本文がある）。合計 8 件（FR-008）
+- [X] T014 [P] [US3] `e2e/tests/lang-switch.spec.ts` を作る: 3言語の記事の各ページから、ほかの2言語へのリンク（`.lang-switch__link-ja/en/zh`）で移動し、移動先が `fixedPages.translatedArticle` の対応する URL で、見出しと本文が表示されること（6通り。応答が 200 かは共通フィクスチャが確かめる）。翻訳がない記事では、言語切り替えのリンクがあればその先がすべて表示されること（FR-009）
+- [X] T015 [P] [US3] `e2e/tests/navigation.spec.ts` を作る: 3言語の記事ページのそれぞれで、ナビゲーションのメニュー（`.tdbc-sitenav .menu`）にサイト内リンクがあること（`mobile` では `label[for="menu-toggle"]` を押してメニューを開く）。集めたサイト内リンクの重複を除き、それぞれ `gotoOk` で開いて、主要な見出しか本文が表示されること（FR-008 の基準）。サイトの外へのリンクは対象外（FR-010）
+- [X] T016 [P] [US3] `e2e/tests/feed.spec.ts` を作る: `/feed/feed.xml` が 200 で、XML として読み取れ（ページの `DOMParser` などで解析エラーがない）、記事（`item` または `entry`）が1件以上あること（FR-010）。`/feed/` のテストは `BASE_URL` があるときだけ実行し、200 で `/feed/feed.xml` と同じ XML（記事1件以上）を返すこと（`BASE_URL` がなければ `test.skip`、FR-017・research R11）
+- [X] T017 [US3] quickstart.md の確認1・3・4を行う: すべて成功すること（SC-003）、ページを消す・本文を空にする・`public/css/style.css` を消すとそれぞれ失敗すること（SC-004）、1回のビルドに対して `deno task e2e:test` を 10 回続けて同じ結果になること（SC-005）。不安定なテストがあれば直す
 
 **Checkpoint**: 初期のテストがそろい、安定して成功する
 
@@ -115,7 +115,7 @@ quickstart.md の手順でテストを実際に動かして確かめる。テス
 
 **Independent Test**: quickstart.md の確認5（本番サイトの URL で実行し、`/feed/` のテストも成功する）
 
-- [ ] T018 [US4] quickstart.md の確認5を行う: `BASE_URL=https://developer.mamezou-tech.com deno task e2e:test` と、末尾に `/` を付けた URL の両方で、サーバーを起動せずにすべてのテスト（`/feed/` を含む）が成功すること。外部へのページ移動の検出が、指定した URL のオリジンを基準に働くこと
+- [X] T018 [US4] quickstart.md の確認5を行う: `BASE_URL=https://developer.mamezou-tech.com deno task e2e:test` と、末尾に `/` を付けた URL の両方で、サーバーを起動せずにすべてのテスト（`/feed/` を含む）が成功すること。外部へのページ移動の検出が、指定した URL のオリジンを基準に働くこと
 
 **Checkpoint**: プレビュー環境や本番に対してもテストできる
 
@@ -127,14 +127,14 @@ quickstart.md の手順でテストを実際に動かして確かめる。テス
 
 **Independent Test**: quickstart.md の確認7（作業に関わっていないメンバーが 30 分以内にテストを1つ追加できる）
 
-- [ ] T019 [US5] `docs/e2e-testing.md` を日本語で書く（FR-013、plan の原則VIIIの行、contracts/ci-workflow.md）
+- [X] T019 [US5] `docs/e2e-testing.md` を日本語で書く（FR-013、plan の原則VIIIの行、contracts/ci-workflow.md）
   - 準備（Node.js 22 以上、`e2e/` で `npm ci`、`npx playwright install chromium`）とコマンド（`deno task e2e`、`deno task e2e:test`、引数の渡し方、macOS・Linux と PowerShell での `BASE_URL` の書き方）
   - テストの書き方（`e2e/fixtures/test.ts` の `test` と `gotoOk` を使う、ページ表示の基準が自動で当たること、例として既存のテスト）
   - 失敗の調べ方（画面の出力、`e2e/test-results/`、`npx playwright show-report`、CI のジョブの要約とアーティファクト、不安定なテストの見方）
   - 固定ページ（`e2e/data/fixed-pages.ts`）の選び方と、削除・変更されたときの差し替え手順
   - 外部ライブラリのスタブ（`e2e/fixtures/test.ts`）を、外部ライブラリが変わったときに直す手順
   - 必須チェックの運用: 様子見の終わりの確かめ方（2週間、各ブランチ 5 回以上、誤検知と不安定が 0 件）、ブランチ保護で `e2e` を必須にする手順、`main` は自動 PR のトークンを替える作業のあとにすること
-- [ ] T020 [P] [US5] `README.md` に、テストの手順書 `docs/e2e-testing.md` へのリンクを追加する
+- [X] T020 [P] [US5] `README.md` に、テストの手順書 `docs/e2e-testing.md` へのリンクを追加する
 
 **Checkpoint**: 手順書がそろい、ほかのメンバーもテストを追加できる
 
@@ -144,9 +144,9 @@ quickstart.md の手順でテストを実際に動かして確かめる。テス
 
 **Purpose**: 既存への影響の確認と、仕上げのレビュー
 
-- [ ] T021 既存への影響がないことを確かめる（FR-014）: `deno fmt --check` の結果が導入前と同じこと、`git diff feature/renew-desgin-2026 --stat` で `src/`、`lume/`、`_config.ts`、`netlify.toml`、`build-netlify.sh`、既存のワークフロー、`deno.lock` に変更がないこと、`deno task build` の出力が変わらないこと
+- [X] T021 既存への影響がないことを確かめる（FR-014）: `deno fmt --check` の結果が導入前と同じこと、`git diff feature/renew-desgin-2026 --stat` で `src/`、`lume/`、`_config.ts`、`netlify.toml`、`build-netlify.sh`、既存のワークフロー、`deno.lock` に変更がないこと、`deno task build` の出力が変わらないこと
 - [ ] T022 quickstart.md の確認1〜6を、最初から通しで行う（確認7は、T019 のあとにメンバーに依頼する）
-- [ ] T023 実装の差分を agy にレビューしてもらう（`docs/ai-cross-review.md` の手順、記録は `specs/001-playwright-test-env/reviews/04-implement.md`、最大3回のループ）
+- [X] T023 実装の差分を agy にレビューしてもらう（`docs/ai-cross-review.md` の手順、記録は `specs/001-playwright-test-env/reviews/04-implement.md`、最大3回のループ）
 
 ---
 

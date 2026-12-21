@@ -1,0 +1,15 @@
+{
+  "name": "mamezou-tech-site-e2e",
+  "private": true,
+  "description": "豆蔵デベロッパーサイトの Playwright による自動テスト（手順は docs/e2e-testing.md）",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "playwright test"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.66.1"
+  }
+}

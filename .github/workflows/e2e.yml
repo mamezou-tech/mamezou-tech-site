@@ -1,0 +1,77 @@
+# Playwright による自動テスト（specs/001-playwright-test-env/contracts/ci-workflow.md）
+# 手順書: docs/e2e-testing.md
+name: e2e
+
+on:
+  pull_request:
+    branches:
+      - main
+      - feature/renew-desgin-2026
+    types: [opened, synchronize, reopened]
+
+concurrency:
+  group: e2e-pr-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  e2e:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Deno
+        uses: denoland/setup-deno@v2
+        with:
+          deno-version: v2.x
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: e2e/package-lock.json
+
+      - name: Install test dependencies
+        working-directory: e2e
+        run: npm ci
+
+      - name: Install Chromium
+        working-directory: e2e
+        run: npx playwright install --with-deps chromium
+
+      - name: Build site
+        run: deno task build
+
+      - name: Run Playwright tests
+        run: deno task e2e:test
+
+      - name: Write summary
+        if: ${{ !cancelled() }}
+        working-directory: e2e
+        run: node scripts/summary.mjs
+
+      - name: Upload HTML report
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-report
+          path: e2e/playwright-report/
+          retention-days: 14
+          if-no-files-found: ignore
+
+      # 記録（スクリーンショット・トレース）は失敗した回にしか作られないため、
+      # 不安定（やり直しで成功）なテストの記録も残り、全件成功なら何も保存されない
+      - name: Upload test results
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-results
+          path: |
+            e2e/test-results/
+            !e2e/test-results/.last-run.json
+          retention-days: 14
+          if-no-files-found: ignore

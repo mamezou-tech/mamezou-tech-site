@@ -16,7 +16,7 @@
 deno task serve          # ローカル開発サーバー起動 (http://localhost:8080)
 deno task serve:debug    # MZ_DEBUG=1 でデバッグ出力付き起動
 deno task build          # 本番ビルド (public/ に出力)
-deno task lint           # deno-lint.lock を使ったLint
+deno task lint <file>... # 記事の文章チェック（textlint）。Markdownのファイルを指定して実行する。指摘があっても失敗にはならない
 ```
 
 Netlifyの本番ビルドは `build-netlify.sh` 経由で `deno task build` を呼ぶ（デプロイ設定は `netlify.toml`）。

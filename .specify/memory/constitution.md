@@ -1,18 +1,21 @@
 <!--
 Sync Impact Report（同期影響レポート）
-- バージョン: 1.0.0 → 1.1.0（「開発の進め方」に新しい決まりを追加したため MINOR）
-- 変更した原則: なし
-- 追加した内容: 「開発の進め方」に、別の AI エージェントによるレビュー（SHOULD）を追加
+- バージョン: 1.1.0 → 1.2.0（原則Vの必須項目を実態に合わせて見直したため MINOR）
+  原則そのものは削除・再定義していない。外した項目は、もともと実行できない前提に立っていた
+- 変更した原則: V. プレビュー環境で検証してから本番へ
+  - 「`deno task lint` が成功する」を外した。`deno task lint` は記事の文章チェック（textlint）で、
+    ファイルを指定して実行し、指摘があっても失敗にならない。コードの lint ではなく、成功・失敗の条件として使えない
+  - コードの lint（`deno lint`）を導入したら必須項目に加える、と書き添えた
+- 追加した節: なし
 - 削除した節: なし
 - テンプレート・関連ファイルの更新状況:
-  ✅ docs/ai-cross-review.md — 新規作成（agy でのレビュー手順・記録の書き方）
-  ✅ CLAUDE.md — 相互レビュー手順への参照を追加
-  ✅ .specify/templates/plan-template.md — 変更不要
-  ✅ .specify/templates/spec-template.md — 変更不要
-  ✅ .specify/templates/tasks-template.md — 変更不要
-  ✅ .specify/templates/checklist-template.md — 変更不要
-- 後回しにしたTODO: なし
+  ✅ CLAUDE.md — `deno task lint` の説明を「記事の文章チェック（textlint）」に修正
+  ✅ specs/001-playwright-test-env/spec.md — lint をこの機能の対象外としており、整合している
+  ✅ .specify/templates/*.md — 変更不要
+- 後回しにしたTODO:
+  - コードの lint（`deno lint`、今のコードで70件の指摘）の導入は、別の機能として扱う。導入したら原則Vに戻す
 
+1.1.0（2026-12-21）: 「開発の進め方」に、別の AI エージェントによるレビュー（SHOULD）を追加した。
 1.0.0（2026-12-21 制定）: 8原則、技術上の制約、開発の進め方、Governance を定めた。
 -->
 
@@ -72,10 +75,11 @@ Sync Impact Report（同期影響レポート）
 
 - 本番に反映する前に、次のすべてを満たす（MUST）。
   - `deno task build` が成功する
-  - `deno task lint` が成功する
   - Playwrightのテストが成功する
   - プレビュー環境で、変更した画面を目で見て確認する
 - 刷新したUIは、プレビュー環境でのテストを終えてから本番にローンチする（MUST）。
+- コードの lint（`deno lint`）はまだ導入していない。導入したら、「コードの lint が成功する」を上の必須項目に加える。
+  なお `deno task lint` は記事の文章チェック（textlint）であり、この必須項目には含めない。
 
 **理由**: 本番サイトは社外に公開されており、表示が崩れると会社の信頼に関わる。
 
@@ -144,4 +148,4 @@ Sync Impact Report（同期影響レポート）
   - PATCH: 意味を変えない表現の修正・誤字の修正
 - すべてのPRとレビューで、この憲法への適合を確認する。日々の開発の手引きは `CLAUDE.md` を参照する。
 
-**Version**: 1.1.0 | **Ratified**: 2026-12-21 | **Last Amended**: 2026-12-21
+**Version**: 1.2.0 | **Ratified**: 2026-12-21 | **Last Amended**: 2026-12-21

@@ -87,7 +87,7 @@ quickstart.md の手順でテストを実際に動かして確かめる。テス
   - `concurrency`: `e2e-pr-${{ github.event.pull_request.number }}`（`cancel-in-progress: true`）
   - ジョブ名 `e2e`、`runs-on: ubuntu-latest`、`timeout-minutes: 20`、`permissions: contents: read`
   - 手順: checkout → `denoland/setup-deno@v2`（`v2.x`）→ `actions/setup-node`（`22`、`e2e/package-lock.json` で npm のキャッシュ）→ `npm ci`（`e2e/`）→ `npx playwright install --with-deps chromium`（`e2e/`）→ `deno task build` → テスト（`deno task e2e:test`）→ `node scripts/summary.mjs`（作業フォルダ `e2e/`、`if: ${{ !cancelled() }}`）→ `actions/upload-artifact` で `playwright-report` と `test-results` を、どちらも `if: ${{ !cancelled() }}`・`retention-days: 14`・`if-no-files-found: ignore` で保存（`test-results` は失敗した回の記録しかないため、不安定なテストの記録も残り、全件成功なら何も保存されない）
-- [ ] T012 [US2] quickstart.md の確認6を行う: `feature/renew-desgin-2026` に向けて、成功する PR（Draft にし、T023 の agy レビューが終わるまでマージしない）と失敗する PR（その時点でテストの対象になっている `fixedPages.top` を存在しないパスに変える）を作り、`e2e` のチェック、20 分以内の結果、ジョブの要約、アーティファクトを確かめる。失敗用の PR は確認のあと閉じる（ブランチのプッシュと PR の作成は、事前にユーザーの了承を得る）
+- [X] T012 [US2] quickstart.md の確認6を行う: `feature/renew-desgin-2026` に向けて、成功する PR（Draft にし、T023 の agy レビューが終わるまでマージしない）と失敗する PR（その時点でテストの対象になっている `fixedPages.top` を存在しないパスに変える）を作り、`e2e` のチェック、20 分以内の結果、ジョブの要約、アーティファクトを確かめる。失敗用の PR は確認のあと閉じる（ブランチのプッシュと PR の作成は、事前にユーザーの了承を得る）
 
 **Checkpoint**: PR ごとに自動でテストが動き、結果を確かめられる
 
@@ -145,7 +145,7 @@ quickstart.md の手順でテストを実際に動かして確かめる。テス
 **Purpose**: 既存への影響の確認と、仕上げのレビュー
 
 - [X] T021 既存への影響がないことを確かめる（FR-014）: `deno fmt --check` の結果が導入前と同じこと、`git diff feature/renew-desgin-2026 --stat` で `src/`、`lume/`、`_config.ts`、`netlify.toml`、`build-netlify.sh`、既存のワークフロー、`deno.lock` に変更がないこと、`deno task build` の出力が変わらないこと
-- [ ] T022 quickstart.md の確認1〜6を、最初から通しで行う（確認7は、T019 のあとにメンバーに依頼する）
+- [X] T022 quickstart.md の確認1〜6を、最初から通しで行う（確認7は、T019 のあとにメンバーに依頼する）
 - [X] T023 実装の差分を agy にレビューしてもらう（`docs/ai-cross-review.md` の手順、記録は `specs/001-playwright-test-env/reviews/04-implement.md`、最大3回のループ）
 
 ---

@@ -1,27 +1,19 @@
 <!--
 Sync Impact Report（同期影響レポート）
-- バージョン: （テンプレート、未設定）→ 1.0.0
-- 変更した原則: なし（初回制定。プレースホルダーをすべて置き換えた）
-- 追加した原則:
-  I. 既存コンテンツとの互換性
-  II. デザインはFigmaを正とする
-  III. 既存スタックでシンプルに
-  IV. Playwrightによる自動テスト
-  V. プレビュー環境で検証してから本番へ
-  VI. パフォーマンスを維持する
-  VII. 多言語の一貫性
-  VIII. 無理なく続けられる進め方
-- 追加した節: 技術上の制約、開発の進め方（成果物を日本語で書く決まりを含む）、Governance
+- バージョン: 1.0.0 → 1.1.0（「開発の進め方」に新しい決まりを追加したため MINOR）
+- 変更した原則: なし
+- 追加した内容: 「開発の進め方」に、別の AI エージェントによるレビュー（SHOULD）を追加
 - 削除した節: なし
-- テンプレートの更新状況:
-  ✅ .specify/templates/tasks-template.md — テストを「任意」から「Playwright必須」に変更
-  ✅ .specify/templates/plan-template.md — 変更不要（Constitution Checkは/speckit-plan実行時にこのファイルから作られる）
+- テンプレート・関連ファイルの更新状況:
+  ✅ docs/ai-cross-review.md — 新規作成（agy でのレビュー手順・記録の書き方）
+  ✅ CLAUDE.md — 相互レビュー手順への参照を追加
+  ✅ .specify/templates/plan-template.md — 変更不要
   ✅ .specify/templates/spec-template.md — 変更不要
+  ✅ .specify/templates/tasks-template.md — 変更不要
   ✅ .specify/templates/checklist-template.md — 変更不要
-  ✅ .specify/templates/commands/*.md — ディレクトリが存在しないため確認対象なし
-  ✅ CLAUDE.md — 「使用する言語」の節を追加（回答・成果物を日本語で書く）
-  ✅ README.md / docs/design-renewal-2026.md — 原則への参照がないため変更不要
 - 後回しにしたTODO: なし
+
+1.0.0（2026-12-21 制定）: 8原則、技術上の制約、開発の進め方、Governance を定めた。
 -->
 
 # 豆蔵デベロッパーサイト Constitution
@@ -132,6 +124,9 @@ Sync Impact Report（同期影響レポート）
   `/speckit-plan` → `/speckit-tasks` → （必要なら `/speckit-analyze`）→ `/speckit-implement`。
 - 計画（plan）の「Constitution Check」では、この憲法の各原則への適合を確認する。
   違反がある場合は「Complexity Tracking」に理由と、より単純な案を採らなかった理由を書く。
+- AI エージェントが作った成果物（spec、plan、tasks、実装の差分）は、それぞれの段階が終わるたびに
+  別の AI エージェントのレビューを受け、指摘ごとの対応（採用・見送りとその理由）を記録してから
+  次の段階に進む（SHOULD）。具体的な手順は `docs/ai-cross-review.md` に従う。
 - 変更はPRでレビューを受けてからマージする。レビューでは、原則I〜VIIIへの適合を確認する。
 - spec・plan・tasks・checklistなどの成果物と `docs/` のドキュメントは日本語で書く（MUST）。
   コードの識別子、コマンド、ファイルパス、テンプレートの見出しなど、英語である必要があるものは英語のままでよい。
@@ -149,4 +144,4 @@ Sync Impact Report（同期影響レポート）
   - PATCH: 意味を変えない表現の修正・誤字の修正
 - すべてのPRとレビューで、この憲法への適合を確認する。日々の開発の手引きは `CLAUDE.md` を参照する。
 
-**Version**: 1.0.0 | **Ratified**: 2026-12-21 | **Last Amended**: 2026-12-21
+**Version**: 1.1.0 | **Ratified**: 2026-12-21 | **Last Amended**: 2026-12-21

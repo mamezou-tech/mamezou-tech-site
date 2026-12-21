@@ -42,6 +42,10 @@ Netlifyの本番ビルドは `build-netlify.sh` 経由で `deno task build` を�
 - 作成・更新するドキュメント（`docs/`、`specs/` 配下の spec・plan・tasks などの Spec Kit 成果物、`.specify/memory/constitution.md` を含む）も日本語で書く。
 - コード中の識別子、コマンド、ファイルパス、Spec Kit テンプレートの見出しなど、英語のままにする必要があるものは英語のままでよい。
 
+## agy による相互レビュー
+
+Spec Kit の各段階（specify・plan・tasks・implement）が終わったら、成果物を agy にレビューしてもらう。手順と記録の書き方は `docs/ai-cross-review.md` を参照。指摘への対応は提案にとどめ、採用するか見送るかはユーザーに決めてもらう。
+
 ## 進行中プロジェクト
 
 デザイン刷新プロジェクト（2026年、ブランチ `feature/renew-desgin-2026`）の詳細は @docs/design-renewal-2026.md を参照。

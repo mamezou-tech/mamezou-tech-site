@@ -2,7 +2,7 @@
 title: Google WorkspaceでつくるGeminiスキル共有の仕組み
 author: akihiro-ishida
 date: 2026-12-24
-tags: [Gemini, Agent Skills, Google Workspace, GAS, 生成AI, advent2026]
+tags: [Gemini, Agent Skills, GAS, Google Workspace, 生成AI, advent2026]
 image: true
 adventCalendarUrl: https://developer.mamezou-tech.com/events/advent-calendar/2026/
 ---
@@ -91,7 +91,7 @@ Geminiスキル共有/
 
 ### 公式スキル台帳とGoogle Chat通知
 
-フォームの回答はスプレッドシートの公式スキル台帳へ自動で蓄積されます。あわせてGASのフォーム送信トリガーが動き、Google Chatへ通知が飛ぶ仕組みです。申請に気づかないまま放置されたり、レビューが漏れたりするのを防げます。
+フォームの回答はスプレッドシートの公式スキル台帳へ自動で蓄積されます。あわせてGASのフォーム送信トリガーが動き、Google Chatへ通知が飛ぶ仕組みです。申請に気づかないまま放置されたり、レビューが漏れたりするのを防げます。なお、Chat通知は任意設定のため、利用するにはIncoming Webhookの発行と登録が必要です。
 
 ### レビュー・承認フロー
 
@@ -105,7 +105,7 @@ GASのWebアプリとして動作するポータルサイトでは、台帳で�
 
 ## 自分の環境への導入
 
-ここまで紹介した仕組みは、[gemini-skills-portal](https://github.com/mamezou-ishida/gemini-skills-portal)のコードを使えば、ご自身のGoogle Workspaceや個人Googleアカウント上に同じ形で構築できます。初期セットアップを1回実行するだけで、共有ドライブのフォルダ構成・申請フォーム・公式スキル台帳・通知トリガーが一式そろうようになっています。
+ここまで紹介した仕組みは、[gemini-skills-portal](https://github.com/mamezou-ishida/gemini-skills-portal)のコードを使えば、ご自身のGoogle Workspaceや個人Googleアカウント上に構築できます。初期セットアップを1回実行すると、フォルダ構成・申請フォーム・公式スキル台帳・通知トリガーが一式そろうようになっています。ただし、格納先を未指定にした場合や個人アカウントではマイドライブ配下に作成されるため、共有ドライブで運用するには対応するGoogle Workspace環境と権限が必要です。あわせて、ポータルサイトの公開にはWebアプリのデプロイ、Chat通知にはWebhookの登録を別途行います。
 
 導入方法は2パターン用意しており、`clasp`を使ってCLIからセットアップする方法のほか、Node.jsを使わずブラウザ上だけでコピペ導入する手動手順にも対応しています。そのため、普段CLIを触らない方でも無理なく試せます。
 

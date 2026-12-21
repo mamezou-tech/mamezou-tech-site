@@ -7,7 +7,7 @@
  */
 export const fixedPages = {
   /** トップページ */
-  top: "/",
+  top: "/__e2e-fail-check-does-not-exist__/",
   /** 記事一覧（ブログ、全ての記事） */
   lists: ["/blogs/", "/articles/"],
   /** タグページ（記事が多く、今後も残る見込みのタグ） */

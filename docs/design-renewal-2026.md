@@ -28,9 +28,21 @@
 - 技術スタック: TypeScript / Deno / Lume / GitHub Actions（Netlifyでデプロイ）
 - 活動管理はGitHub Projectで行う
 
+## 開発の進め方（GitHub Spec Kit）
+
+仕様駆動開発ツール [GitHub Spec Kit](https://github.com/github/spec-kit)（`specify` CLI 0.9.5、Claude Code連携）を導入済み。
+
+- 基本の流れ: `/speckit-constitution`（原則）→ `/speckit-specify`（仕様）→ `/speckit-plan`（計画）→ `/speckit-tasks`（タスク）→ `/speckit-implement`（実装）
+- 任意: `/speckit-clarify`（仕様の曖昧な点を確認、plan前）、`/speckit-checklist`（plan後）、`/speckit-analyze`（tasks後、implement前）、`/speckit-taskstoissues`（タスクをGitHub Issue化）
+- 原則は `.specify/memory/constitution.md`、テンプレートは `.specify/templates/` にある
+- `/speckit-specify` は標準設定では `001-xxx` 形式の新しいブランチを作る（設定: `.specify/extensions/git/git-config.yml`）
+- `CLAUDE.md` 末尾の `<!-- SPECKIT START -->`〜`<!-- SPECKIT END -->` は `/speckit-plan` 実行時に自動で書き換わるため、手で編集しない
+
 ## 変更予定/変更済みのファイル
 
 <!-- 主要な修正対象。tailwind.config.js, src/_includes/layouts/, src/_includes/styles/, src/_components/ など -->
+
+- 変更済み: `.specify/`, `.claude/skills/speckit-*`（Spec Kitの導入）、`CLAUDE.md`（SPECKITマーカーの区間を追記）
 
 ---
 

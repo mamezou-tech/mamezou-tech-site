@@ -39,3 +39,8 @@ Netlifyの本番ビルドは `build-netlify.sh` 経由で `deno task build` を�
 ## 進行中プロジェクト
 
 デザイン刷新プロジェクト（2026年、ブランチ `feature/renew-desgin-2026`）の詳細は @docs/design-renewal-2026.md を参照。
+
+<!-- SPECKIT START -->
+For additional context about technologies to be used, project structure,
+shell commands, and other important information, read the current plan
+<!-- SPECKIT END -->

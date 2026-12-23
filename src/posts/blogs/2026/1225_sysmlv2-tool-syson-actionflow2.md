@@ -15,14 +15,14 @@ image: true
 
 ## テーマの設定
 
-実行してすぐわかるのは、テーマが設定されて要素が色付けされている点です。
+見た目の大きな変更点は、テーマが設定されて要素が色付けされている点です。
 以前はすべて白抜き黒枠だったのですが、Part、Action、State、Use Caseなどがひと目で区別がつくようになりました。
 SysML v2は GeneralViewに様々な種類の要素を混在して表示することもあるため、区別がつきやすくなることはとても助かります。
 
 ![theme colors](/img/blogs/2026/1225_sysmlv2-tool-syson-actionflow2/theme.png)
 
 白抜き黒枠で表示されている場合は、画面上部ツールバーにあるプロジェクト名横のケバブボタン（︙）をクリックし"Settings"を選択してください。
-”APPEARENCES”で"SysON standard diagrams theme"のチェックボックスをONにすると色が付きます。
+設定タブの”APPEARANCES”で、"SysON standard diagrams theme"のチェックボックスをONにすると色が付きます。
 
 ![set theme](/img/blogs/2026/1225_sysmlv2-tool-syson-actionflow2/set-theme.png)
 
@@ -30,11 +30,11 @@ Part Definitionや Part Usageなど構造のモデリングにおける基本操
 これまでの解説記事を参考にしていただければ問題なくモデリング出来ます。
 機能の実装が進んでいるのは振舞いのモデリングです。
 
-前回作成した2つの ActionFlowをと同じ図を作成してみましょう。
+前回作成した2つの ActionFlowと同じ図を作成してみましょう。
 
 ## Action Flowを作成する（その１）再
 
-"[Introduction to the SysML v2 Language Textual Notation](https://github.com/Systems-Modeling/SysML-v2-Release/blob/2025-12/doc/Intro%20to%20the%20SysML%20v2%20Language-Textual%20Notation.pdf)" スライド30の図を作成です。
+"[Introduction to the SysML v2 Language Textual Notation](https://github.com/Systems-Modeling/SysML-v2-Release/blob/2025-12/doc/Intro%20to%20the%20SysML%20v2%20Language-Textual%20Notation.pdf)" スライド30の図を作成します。
 
 ![slide30](/img/blogs/2026/1225_sysmlv2-tool-syson-actionflow2/slide30.png)
 
@@ -65,7 +65,7 @@ Action Usageの Item間でドラッグ＆ドロップする場合はメニュー
 ![slide58](/img/blogs/2026/1225_sysmlv2-tool-syson-actionflow2/slide58.png)
 
 前回の手順に従って同じところまで作図を進めます。
-今回使用している v206.11.0では Fork Nodeや Join Nodeを回転できるようになっています。
+今回使用している v2026.11.0では Fork Nodeや Join Nodeを回転できるようになっています。
 Fork Nodeを選択後右クリックしてコンテキストメニューを表示します。
 コンテキストメニューから"Edit" > "Rotate"を選択すると、Fork Nodeが90度回転します。
 
@@ -95,13 +95,13 @@ Explorer上で特定した要素の右横にあるケバブボタン（︙）を
 
 ![edit expression](/img/blogs/2026/1225_sysmlv2-tool-syson-actionflow2/edit.png)
 
-スライド58の図のdicisionから出ている２つのフローはそれぞれ、"else"と"anotherDistination"のガード条件がつけられています。
-"else"はSysMLv2仕様の予約語ですが、"anotherDistination"はInvalid expressionのエラーが表示されます。
+スライド58の図のdecisionから出ている２つのフローはそれぞれ、"else"と"anotherDestination"のガード条件がつけられています。
+"else"はSysMLv2仕様の予約語ですが、"anotherDestination"はInvalid expressionのエラーが表示されます。
 
 ![invalid expression](/img/blogs/2026/1225_sysmlv2-tool-syson-actionflow2/invalid.png)
 
-これはガードにしていした"anotherDistination"が何者かわからないというエラーです。
-"transportPassenger"にAttributeを追加し、"anotherDistination"名前にした後、もう一度ガード設定してみます。
+これはガードに指定した"anotherDestination"が何者かわからないというエラーです。
+"transportPassenger"にAttributeを追加して名前を"anotherDestination"にした後、もう一度ガードを設定します。
 すると、エラーがなく設定できました。
 
 ![slide58 by syson](/img/blogs/2026/1225_sysmlv2-tool-syson-actionflow2/slide58-syson.png)
@@ -110,7 +110,7 @@ Explorer上で特定した要素の右横にあるケバブボタン（︙）を
 今回は、v2026.11.0を用いて 前回と同じ ActionFlowの作成をしました。
 機能の実装が進み、ActionFlowは概ね問題なく作成出来そうです。
 Part Definitionや Part Usageを用いた構造のモデリングに加えて、Action Usageを用いた振舞いのモデリングも出来るようになったのは利用者にとって大きなメリットです。
-次は StateTransisionについてみていきたいところですが、もう少し待ったほうが良さそうです。
+次は StateTransitionについてみていきたいところですが、もう少し待ったほうが良さそうです。
 
 他にもまだ機能があります。
 引き続き解説をしますのでご期待ください。

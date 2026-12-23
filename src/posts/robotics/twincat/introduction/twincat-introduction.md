@@ -64,10 +64,11 @@ TwinCATは主に2つのソフトウェアに大別できます。
   - PLCプログラムをリアルタイム実行する際に使用する
 
 この2つのソフトウェアは同一PCにインストールする必要はなく，別々のPCにインストールしても構いません。
-つまり，下記2パターンのシステム構成が実現可能です。
+つまり，下記3パターンのシステム構成が実現可能です。
 
 - パターンA：XAE/XARが同一PC上に存在する
   - 最もミニマムな構成
+  - ただし，XARがカーネルモードで動作するため，開発PCへの影響リスクがある
   - 例：単一PCで実現したい場合など
 
 <img src="/img/robotics/twincat/introduction/twincat-xae-xar-same-pc.png" width="600">
@@ -79,7 +80,13 @@ TwinCATは主に2つのソフトウェアに大別できます。
 
 <img src="/img/robotics/twincat/introduction/twincat-xae-xar-diff-pc.png" width="700">
 
-本記事ではパターンB（XAEとXARは別PC）の構成を前提に話を進めます。
+- パターンC：TwinCAT Usermode Runtime[^6]を利用する（1台で完結）
+  - 開発PC上のユーザーモードでランタイムを動作させる構成
+  - カーネルモードの影響を受けないため，1台のPCでも比較的安全に開発・動作確認が可能
+  - ただし，リアルタイム処理や一部機能に制限があるため，本格的な運用や実機制御には不向き
+  - 例：同一PCで簡易的な動作確認を行いたいが，XARはインストールしたくない場合など
+
+本記事では，TwinCATシステム開発で採用事例が多いパターンB（XAEとXARは別PC）の構成を前提に話を進めます。
 
 :::stop: 
 前節で述べた「カーネルモードで動作」するのはXARのみです。XAEは通常のアプリケーションです。
@@ -372,7 +379,7 @@ Feed URLの部分にXARインストールパッケージを配置したディレ
 
 # 4. ADS通信ルート設定
 さぁ，長かった開発環境構築ももう少しで完了です。
-最後に開発PCと実行PC間でADS通信を行うためにルート設定[^6]を行います。
+最後に開発PCと実行PC間でADS通信を行うためにルート設定[^7]を行います。
 
 :::info: 開発PCと実行PCが同一の場合
 開発PCと実行PCが同じPCである場合，本章の設定を行う必要はありません。
@@ -456,4 +463,5 @@ Password = 1
 [^3]: [The latest version of TwinCAT 3.1: Build 4026](https://www.beckhoff.com/ja-jp/products/automation/twincat/twincat-3-build-4026/)
 [^4]: [TwinCAT/BSD](https://www.beckhoff.com/ja-jp/products/ipc/software-and-tools/twincat-bsd/)
 [^5]: [TwinCAT runtime for real-time Linux](https://www.beckhoff.com/ja-jp/products/product-news/linux-r/)
-[^6]: [TwinCAT Howto - リモートシステムへの接続](https://sites.google.com/site/twincathowto/insutoruto-ji-ben-she-ding/rimotoshisutemuheno-jie-xu?authuser=0)
+[^6]: [TwinCAT Howto - Usermode Runtimeの使用方法](https://sites.google.com/site/twincathowto/insutoruto-ji-ben-she-ding/usermode-runtime%E3%81%AE%E4%BD%BF%E7%94%A8%E6%96%B9%E6%B3%95)
+[^7]: [TwinCAT Howto - リモートシステムへの接続](https://sites.google.com/site/twincathowto/insutoruto-ji-ben-she-ding/rimotoshisutemuheno-jie-xu?authuser=0)

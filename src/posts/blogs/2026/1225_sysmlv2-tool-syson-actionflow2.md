@@ -11,6 +11,8 @@ image: true
 約1年が経過し、新機能の実装や改善が進んでいます。
 今回の記事では v2026.11.0を使用します。
 
+@[og](/blogs/2026/02/12/sysmlv2-tool-syson-actionflow/)
+
 前回の記事での次回予告は State Definitionや State Usageを予定していましたが、今回は v2025.8.0から v2026.11.0の差分をみていきたいと思います。
 
 ## テーマの設定
@@ -103,8 +105,17 @@ Explorer上で特定した要素の右横にあるケバブボタン（︙）を
 これはガードに指定した"anotherDestination"が何者かわからないというエラーです。
 "transportPassenger"にAttributeを追加して名前を"anotherDestination"にした後、もう一度ガードを設定します。
 すると、エラーがなく設定できました。
+Attributeを追加するには"transportPassenger"を右クリックして表示してコンテキストメニューを表示します。
+コンテキストメニューから"Structure" > "New Attribute"を選択してください。
+
+下図では"anotherDestination"の型を"Boolean"に設定しています。
+この設定をするには"anotherDestination"を選択してDetailにある"Typed by"の右にある（･･･）を選択します。
+表示されたダイアグラムの右側（Choices）で"ScalarValue" > "Boolean"を選択してダイアグラムの左側（Selected）に写し、"CLOSE"を押下すると設定できます。
 
 ![slide58 by syson](/img/blogs/2026/1225_sysmlv2-tool-syson-actionflow2/slide58-syson.png)
+
+"Edit Expression"で"else"を入力できなかったため、ガード条件を"anotherDestination == false"にしました。
+モデルの意味としては"else"を設定した場合と等価になりました。
 
 ## まとめ
 今回は、v2026.11.0を用いて 前回と同じ ActionFlowの作成をしました。

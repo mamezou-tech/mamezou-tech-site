@@ -55,6 +55,7 @@ Comming soon!
 - [無料のOSSツールSysONで始めるSysMLv2モデリング（４）〜 Part Usageの作成](/blogs/2026/01/29/sysmlv2-tool-syson-partusage/)
 - [無料のOSSツールSysONで始めるSysMLv2モデリング（５）〜 Actionの作成](/blogs/2026/02/05/sysmlv2-tool-syson-action/)
 - [無料のOSSツールSysONで始めるSysMLv2モデリング（６）〜 ActionFlowの作成](/blogs/2026/02/12/sysmlv2-tool-syson-actionflow/)
+- [無料のOSSツールSysONで始めるSysMLv2モデリング（７）〜 ActionFlowの作成２](/blogs/2026/12/25/sysmlv2-tool-syson-actionflow2/)
 
 ## 資格試験
 ### UMTP L3認定への道

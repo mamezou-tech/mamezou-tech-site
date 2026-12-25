@@ -93,7 +93,7 @@ ${pastTitles.map((title) => `- ${title}`).join("\n")}
 Please output around 20 themes that meet the above conditions!
 `;
   const candidates = await openai.beta.chat.completions.parse({
-    model: "gpt-4.1-mini",
+    model: "gpt-6-luna",
     messages: [{
       role: "user",
       content: prompt,
@@ -237,7 +237,7 @@ async function generateImage(
   const imageTextRule =
     "If you include any text in the illustration, render all visible text in natural English only. Do not render Japanese or pseudo-Japanese glyphs.";
   const promptSuggestion = await openai.responses.create({
-    model: "gpt-4.1-mini",
+    model: "gpt-6-luna",
     input:
       `Create an anime-inspired, cartoon-style illustration focused on the theme: '${title}'. 
 Incorporate key elements from the following details: '${details}'. 

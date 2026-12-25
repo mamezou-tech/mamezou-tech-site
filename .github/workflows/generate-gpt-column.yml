@@ -43,6 +43,17 @@ jobs:
           deno task generate:column
           git add ${GITHUB_WORKSPACE}/src/_data
 
+      # mameka reviews (and merges) only when the PR is opened. If the previous column
+      # was rejected, the PR stays open and later pushes are never reviewed, so close it
+      # and let this run open a fresh PR.
+      - name: Close unmerged column PR
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh pr close daily-mameka-column \
+            --comment "前回のコラムがマージされなかったため、新しいコラムの PR を作り直します。" \
+            || echo "no open column PR"
+
       - name: Commit and Create Pull request
         uses: peter-evans/create-pull-request@v6
         with:
